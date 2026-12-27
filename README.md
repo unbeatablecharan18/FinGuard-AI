@@ -8,7 +8,7 @@ FinGuard AI screens fictional financial transactions, investigates suspicious pa
 ## Hackathon submission
 
 - **Project:** evidence-driven autonomous fraud investigation (synthetic demonstration).
-- **Demo video:** `FinGuard-AI-4.0-Demo.mp4` (2:58, full HD, silent captions and real browser interactions); included in the complete final delivery package.
+- **Demo video:** [FinGuard-AI-4.0-Demo.mp4](demo/FinGuard-AI-4.0-Demo.mp4) (2:58, full HD, silent captions and real browser interactions).
 - **Free hosting:** the included Render Blueprint and dedicated Dockerfile prepare a protected free-tier demo, without paid infrastructure. Actual hosted URL must be verified before submission. See [deployment instructions](docs/deployment.md).
 - **Submission checklist:** [project description, demo information, reviewer access and final checks](docs/submission.md).
 

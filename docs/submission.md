@@ -6,7 +6,7 @@ FinGuard AI: an evidence-driven autonomous fraud investigation agent for smaller
 ## Submission requirements
 - Public GitHub source repository: https://github.com/unbeatablecharan18/FinGuard-AI
 - Public deployment URL: supply the verified HTTPS address after a successful live deployment, not a localhost or placeholder URL.
-- Demo video: `FinGuard-AI-4.0-Demo.mp4`, 2 minutes 58 seconds, 1920×1080, silent explanatory captions, genuine browser interactions using the 4.0 project. The final login form received a small usability polish after recording; the core functionality is unchanged.
+- Demo video: [FinGuard-AI-4.0-Demo.mp4](../demo/FinGuard-AI-4.0-Demo.mp4), 2 minutes 58 seconds, 1920×1080, silent explanatory captions, genuine browser interactions using the 4.0 project. The final login form received a small usability polish after recording; the core functionality is unchanged.
 - When GitHub hosts a demo file, use the public video file link if the organizer accepts an MP4 URL; otherwise upload the supplied MP4 to the organizer's supported video host and verify the link from a signed-out browser.
 - Submit links on Unstop only after successful verification. User supplied deadline: 27 December 2026, 8:00 PM IST (30 hours after 26 December at 2 PM).
 
