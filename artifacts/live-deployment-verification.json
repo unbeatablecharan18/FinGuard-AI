@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-27",
+  "url": "https://finguard-ai-ducw.onrender.com/",
+  "host": "Render Free",
+  "runtime": "Docker, Python 3.12",
+  "deployed_commit": "10bdb0a8ddfd2328210a9a7ef5434818efa17c92",
+  "deployment_status": "Deploy succeeded | Live",
+  "healthz": "200 OK (Render logs)",
+  "checked_via": "separate live browser, public HTTPS",
+  "checks": {
+    "guest_sign_in": true,
+    "dashboard_loaded": true,
+    "transactions": 15572,
+    "fictional_accounts": 90,
+    "autonomous_investigation_completed": true,
+    "case": "Shared recipient network",
+    "investigation_id": "INV-334b9588e6df4df2992d",
+    "policy_tools_completed": 4,
+    "stream_events": 10,
+    "evidence_verified": true,
+    "risk": "high",
+    "heuristic_points": 46,
+    "synthetic_probability_pct": 79.97,
+    "model_threshold_pct": 51.79,
+    "shap_explanation_displayed": true,
+    "evidence_assistant_reply": true,
+    "report_download_received": true,
+    "guest_review_and_feedback_restricted_in_ui": true,
+    "guest_logout": true,
+    "analyst_and_viewer_live_separate_login": "not retested on hosted service; tested on local protected HTTPS"
+  },
+  "live_synthetic_model": {
+    "roc_auc_percent": 97.4,
+    "recall_percent": 72.1,
+    "precision_percent": 84.5,
+    "test_count": 2334,
+    "alert_rate_percent": 5.0,
+    "brier_score": 0.0213,
+    "raw_brier_score": 0.0369
+  },
+  "limitations": [
+    "The live model was rebuilt using newer dependency versions (scikit-learn 1.10.0, numpy 2.5.5), so synthetic benchmark results differ from the prior local artifacts; neither proves real-world performance.",
+    "Hosting may spin down and demo history may reset. No real transactions or external LLM used.",
+    "No paid service selected. Public guest can create saved investigations on fictional shared data; restricted review, feedback, acknowledgement and transaction creation."
+  ]
+}

@@ -26,7 +26,9 @@ The notification list and saved-case explanation are authenticated GET operation
 ## Boundaries
 ASGI integration tests verified HTTPS scheme/host policy, cookie flags, authentication, role enforcement, origin validation, logout, request cap and rate limit. The protected UI also passed a real local HTTPS Chromium test with a throwaway self-signed certificate (the test browser bypasses trust checking for that certificate only). See artifacts/public-browser-test-results.json. Docker/Caddy configuration has not been deployed or tested against a publicly reachable host in this environment. A real service would require identity federation, per-user audit history, revocation, durable/distributed rate limits, secure secret store, monitoring and incident response, data isolation, retention policy, abuse/load/security testing and a professionally validated model. Do not expose real financial data.
 
-## Render Free web service (final-release option)
+## Render Free web service (live release)
+
+**Verified public URL:** [https://finguard-ai-ducw.onrender.com/](https://finguard-ai-ducw.onrender.com/). The running service is Docker-based and on Render Free. Guest investigations, evidence, SHAP, assistant and PDF downloads were verified through the public URL.
 
 The final release adds `render.yaml` and a separate `Dockerfile.render` for a single free web service. No paid database, disk, external model or additional service is required. Render documents its Free plan as $0/month, 512 MB RAM, subject to included usage and idle spin-down. Its ephemeral filesystem can be reset on restart or redeployment. Use only fictional data; this is not a production financial system.
 

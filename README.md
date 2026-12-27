@@ -9,7 +9,7 @@ FinGuard AI screens fictional financial transactions, investigates suspicious pa
 
 - **Project:** evidence-driven autonomous fraud investigation (synthetic demonstration).
 - **Demo video:** [FinGuard-AI-4.0-Demo.mp4](demo/FinGuard-AI-4.0-Demo.mp4) (2:58, full HD, silent captions and real browser interactions).
-- **Free hosting:** the included Render Blueprint and dedicated Dockerfile prepare a protected free-tier demo, without paid infrastructure. The free Blueprint enables optional passwordless guest access for judges on fictional data; actual hosted URL must be verified before submission. See [deployment instructions](docs/deployment.md).
+- **Free hosting:** the included Render Blueprint and dedicated Dockerfile prepare a protected free-tier demo, without paid infrastructure. **[Open the deployed FinGuard AI](https://finguard-ai-ducw.onrender.com/)** — Render Free. The guest button allows judges to run the autonomous agent on fictional data without credentials. See [deployment instructions](docs/deployment.md).
 - **Submission checklist:** [project description, demo information, reviewer access and final checks](docs/submission.md).
 
 ## Why FinGuard?
@@ -177,7 +177,7 @@ python -m finguard.demo --json artifacts/latest-demo.json
 python scripts/smoke_http.py
 ```
 
-The included artifacts contain the actual recorded benchmark, 57-test passing log, real localhost HTTP smoke-test results, TypeScript/Vite build log, desktop and mobile browser test results, screenshots, environment versions and five demonstration results. Synthetic performance is not proof of generalization to real data. All labels and account IDs are generated.
+The included artifacts contain the actual recorded benchmark, 57-test original passing log and 58-test guest-access update, real localhost HTTP smoke-test results, TypeScript/Vite build log, desktop and mobile browser test results, screenshots, environment versions and five demonstration results. Synthetic performance is not proof of generalization to real data. All labels and account IDs are generated.
 
 ## Preserved Phase 3 features
 
@@ -191,7 +191,7 @@ The included artifacts contain the actual recorded benchmark, 57-test passing lo
 
 **Verification:** 57 automated tests, 22 desktop/mobile browser checks plus 7 local HTTPS browser checks, TypeScript/Vite production build, actual HTTP smoke tests. The sample PDF and screenshots are included. See artifacts/ for measured results.
 
-**Remaining for submission:** verify an actual HTTPS public deployment and submit public repository, deployment and demo video links through Unstop. The 2:58 demo video is complete. Real-world dataset evaluation remains future work, not a verified outcome. The optional live LLM connection requires your configured model. Protocol tests used a real localhost test server and mocked responses, not a live model. The default offline paths were verified. Version 5.0 was not started.
+**Remaining for submission:** enter the verified public repository, live deployment and 2:58 demo video links into Unstop. Public HTTPS deployment and guest workflow were verified (see [live verification](artifacts/live-deployment-verification.json)). The 2:58 demo video is complete. Real-world dataset evaluation remains future work, not a verified outcome. The optional live LLM connection requires your configured model. Protocol tests used a real localhost test server and mocked responses, not a live model. The default offline paths were verified. Version 5.0 was not started.
 
 **Guest demo:** choose **Try interactive demo · no login needed** on the hosted sign-in page. Guests can investigate existing fictional transactions, explore results and ask the policy-only assistant. Review, feedback, notification acknowledgement and transaction creation remain restricted. All hosted history is shared fictional data; never submit private notes or real financial data. Guest access is disabled by default outside the Render Blueprint.
 
