@@ -89,13 +89,18 @@ def create_app(settings=None):
         logger.warning(json.dumps({"event":"investigation_saved","id":result["id"],"duration_ms":result["elapsed_ms"],"tools":len(result["trace"]),"failed_tools":len(result["failed_tools"]),"failed_attempts":sum(t["status"]=="failed" for t in result["trace"]),"recovery_attempts":result.get("recovery_attempts",0)}))
     @app.get("/api/v1/auth/session")
     def session(request:Request):
-        return {"mode":settings.mode,"role":security.role(request),"synthetic_creation":not security.public}
+        return {"mode":settings.mode,"role":security.role(request),"synthetic_creation":not security.public,"demo_access":security.demo_access}
     @app.post("/api/v1/auth/login")
     def login(body:LoginRequest,response:Response):
         expected=settings.analyst_password if body.role=="analyst" else settings.viewer_password
         if security.public and not hmac.compare_digest(body.password.encode(),expected.encode()):raise HTTPException(401,"Invalid credentials")
         if security.public:response.set_cookie(COOKIE,security.token(body.role),httponly=True,secure=True,samesite="strict",max_age=28800)
-        return {"mode":settings.mode,"role":body.role if security.public else "analyst","synthetic_creation":not security.public}
+        return {"mode":settings.mode,"role":body.role if security.public else "analyst","synthetic_creation":not security.public,"demo_access":security.demo_access}
+    @app.post("/api/v1/auth/demo")
+    def demo_login(response:Response):
+        if not security.demo_access:raise HTTPException(403,"Guest access disabled")
+        response.set_cookie(COOKIE,security.token("demo"),httponly=True,secure=True,samesite="strict",max_age=28800)
+        return {"mode":settings.mode,"role":"demo","synthetic_creation":False,"demo_access":True}
     @app.post("/api/v1/auth/logout")
     def logout(response:Response):
         response.delete_cookie(COOKIE,secure=security.public,httponly=True,samesite="strict")

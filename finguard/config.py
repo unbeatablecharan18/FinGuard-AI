@@ -17,6 +17,7 @@ class Settings:
     session_secret: str = ""
     analyst_password: str = ""
     viewer_password: str = ""
+    public_demo_access: bool = False
 
     @property
     def db(self): return self.root / "demo.sqlite3"
@@ -32,6 +33,7 @@ class Settings:
             session_secret=os.getenv("FINGUARD_SESSION_SECRET",""),
             analyst_password=os.getenv("FINGUARD_ANALYST_PASSWORD",""),
             viewer_password=os.getenv("FINGUARD_VIEWER_PASSWORD",""),
+            public_demo_access=os.getenv("FINGUARD_PUBLIC_DEMO_ACCESS","0")=="1",
             root=Path(os.getenv("FINGUARD_DATA", "runtime")).resolve(),
             planner=os.getenv("FINGUARD_PLANNER", "policy"),
             llm_url=os.getenv("FINGUARD_LLM_URL", "http://127.0.0.1:11434/v1"),

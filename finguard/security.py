@@ -14,6 +14,8 @@ class Security:
         origin=urlsplit(settings.public_origin)
         if self.public and (origin.scheme!="https" or not origin.hostname or origin.path or origin.query or origin.fragment or origin.username or len(settings.session_secret)<32 or min(len(settings.analyst_password),len(settings.viewer_password))<12 or settings.analyst_password==settings.viewer_password):
             raise ValueError("Public mode requires HTTPS origin, 32+ character session secret and two distinct 12+ character passwords")
+        self.demo_access=self.public and settings.public_demo_access
+        if self.demo_access and (settings.planner!="policy" or settings.assistant_llm):raise ValueError("Public guest demo requires local policy-only agents")
         self.host=origin.netloc;self.lock=Lock();self.requests=defaultdict(deque)
     def token(self,role):
         raw=f"{role}.{int(time.time())+8*3600}.{secrets.token_hex(12)}"
@@ -24,7 +26,7 @@ class Security:
         try:
             raw,signature=token.rsplit(".",1);role,expiry,_=raw.split(".")
             expected=hmac.new(self.s.session_secret.encode(),raw.encode(),hashlib.sha256).hexdigest()
-            if hmac.compare_digest(signature,expected) and int(expiry)>time.time() and role in ("analyst","viewer"):return role
+            if hmac.compare_digest(signature,expected) and int(expiry)>time.time() and (role in ("analyst","viewer") or (role=="demo" and self.demo_access)):return role
         except (ValueError,TypeError):pass
         return None
     def allowed(self,request):
@@ -35,17 +37,20 @@ class Security:
         if request.scope["scheme"]!="https" or request.headers.get("host")!=self.host:return (403,"Public mode requires the configured HTTPS origin")
         if method not in ("GET","HEAD","OPTIONS") and request.headers.get("origin")!=self.s.public_origin:return (403,"Origin not allowed")
         if not path.startswith("/api/"):return None
-        if path in ("/api/v1/auth/session","/api/v1/auth/login","/api/v1/auth/logout"):return None
+        if path in ("/api/v1/auth/session","/api/v1/auth/login","/api/v1/auth/logout","/api/v1/auth/demo"):return None
         role=self.role(request)
         if not role:return (401,"Sign in required")
         if method not in ("GET","HEAD","OPTIONS"):
             if path in ("/api/v1/transactions","/api/v1/simulator/tick"):return (403,"Synthetic transaction creation is disabled publicly")
+            if role=="demo" and method=="POST" and (path in ("/api/v1/investigations","/api/v1/investigations/stream","/api/v1/assistant/query") or (path.startswith("/api/v1/investigations/runs/") and path.endswith("/cancel"))):return None
             if role!="analyst":return (403,"Analyst access required")
         return None
     def rate(self,request):
         if not self.public or (request.url.path=="/healthz" and request.method in ("GET","HEAD")):return True
-        now=time.monotonic();key=(request.client.host if request.client else "unknown",request.url.path=="/api/v1/auth/login")
-        limit=8 if key[1] else 180
+        now=time.monotonic();path=request.url.path
+        bucket="login" if path in ("/api/v1/auth/login","/api/v1/auth/demo") else "run" if request.method=="POST" and path in ("/api/v1/investigations","/api/v1/investigations/stream","/api/v1/assistant/query") and self.role(request)=="demo" else "general"
+        key=(request.client.host if request.client else "unknown",bucket)
+        limit={"login":8,"run":12,"general":180}[bucket]
         with self.lock:
             if len(self.requests)>4096:
                 for k in list(self.requests):

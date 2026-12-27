@@ -9,7 +9,7 @@ import {Explanation,MemoryFeedback,RecoveryPanel,MultiHop} from './intelligence'
 
 export type RunState='idle'|'running'|'done'|'error'|'cancelled';
 export interface WorkspaceProps {
- canAct:boolean;canCancel:boolean;onCancel:()=>void;onOpenCase:(s:{id:string;transaction_id:string})=>void;onAsk:()=>void;
+ canAct:boolean;canInvestigate:boolean;canCancel:boolean;onCancel:()=>void;onOpenCase:(s:{id:string;transaction_id:string})=>void;onAsk:()=>void;
  cases:DemoCase[];transaction:Transaction|null;result:Investigation|null;trace:Trace[];evidence:Evidence[];
  state:RunState;error:string;stored:boolean;eventCount:number;planner:string;
  onSelect:(t:Transaction)=>void;onRun:()=>void;onReview:(result:Investigation)=>void;onBrowse:()=>void
@@ -46,13 +46,13 @@ function ResultPanel({result,onReview,canAct}:{canAct:boolean;result:Investigati
   <a className="button secondary full" href={API+"/investigations/"+result.id+"/report.pdf"}>Download PDF evidence report</a>
  </Card>
  <Card title="Human review" subtitle="Record a review decision; no payment or account action is taken.">
-  {result.review.review_status==='pending'&&!canAct?<p>Viewer access: only analysts can save review decisions.</p>:result.review.review_status==='pending'?<div className="review-form"><span className="review-indicator"><Clock3 size={15}/> {result.human_review_required?"Pending review":"Review optional"}</span><label htmlFor="review-note">Review note</label><textarea id="review-note" rows={4} maxLength={500} value={note} onChange={e=>setNote(e.target.value)} placeholder="Document your observation or reason for escalation…"/><span className="counter">{note.length}/500</span>{error&&<ErrorBox text={error}/>}<button className="button primary full" disabled={busy||note.trim().length<3} onClick={()=>submit('escalated_for_manual_investigation')}><UserCheck size={18}/> Escalate for manual investigation</button><button className="button secondary full" disabled={busy||note.trim().length<3} onClick={()=>submit('reviewed_no_action')}><Check size={18}/> Mark reviewed · no action</button></div>:
+  {result.review.review_status==='pending'&&!canAct?<p>Only signed-in analysts can save review decisions.</p>:result.review.review_status==='pending'?<div className="review-form"><span className="review-indicator"><Clock3 size={15}/> {result.human_review_required?"Pending review":"Review optional"}</span><label htmlFor="review-note">Review note</label><textarea id="review-note" rows={4} maxLength={500} value={note} onChange={e=>setNote(e.target.value)} placeholder="Document your observation or reason for escalation…"/><span className="counter">{note.length}/500</span>{error&&<ErrorBox text={error}/>}<button className="button primary full" disabled={busy||note.trim().length<3} onClick={()=>submit('escalated_for_manual_investigation')}><UserCheck size={18}/> Escalate for manual investigation</button><button className="button secondary full" disabled={busy||note.trim().length<3} onClick={()=>submit('reviewed_no_action')}><Check size={18}/> Mark reviewed · no action</button></div>:
   <div className="review-complete"><CheckCircle2 size={25}/><h3>{result.review.review_status==='reviewed_no_action'?'Reviewed · no action':'Escalated for investigation'}</h3><p>{result.review.review_note}</p>{result.review.reviewed_at&&<small>{dateTime(result.review.reviewed_at)} IST</small>}<p className="note">The review is stored separately from the original evidence.</p></div>}
  </Card>
  </div>
 }
 export function AgentWorkspace(props:WorkspaceProps){
- const {transaction:tx,result,trace,evidence,state,error,stored,eventCount,cases,planner,onSelect,onRun,onReview,onBrowse,canAct,canCancel,onCancel,onOpenCase,onAsk}=props;
+ const {transaction:tx,result,trace,evidence,state,error,stored,eventCount,cases,planner,onSelect,onRun,onReview,onBrowse,canAct,canInvestigate,canCancel,onCancel,onOpenCase,onAsk}=props;
  const chosen=cases.find(c=>c.transaction.id===tx?.id);
  return <div className="page-stack"><div className="section-head"><div><h2>Investigation workspace</h2><p>Execute the adaptive agent, inspect its evidence and review the outcome.</p></div><span className="mini-pill"><Bot size={14}/>{planner==='llm'?'LLM-assisted planner':'Offline adaptive planner'}</span></div>
   {error&&<ErrorBox text={error}/>}
@@ -61,12 +61,12 @@ export function AgentWorkspace(props:WorkspaceProps){
     <label className="field-label" htmlFor="demo-select">Demo scenario</label>
     <select id="demo-select" className="full-select" disabled={state==='running'} value={chosen?.transaction.id??''} onChange={e=>{const c=cases.find(v=>v.transaction.id===e.target.value);if(c)onSelect(c.transaction)}}><option value="" disabled>{tx?'Custom ledger transaction':'Select a scenario'}</option>{cases.map(c=><option key={c.transaction.id} value={c.transaction.id}>{c.title}</option>)}</select>
     {tx?<div className="transaction-detail"><div className="tx-total"><span>Transaction amount</span><strong>{money(tx.amount)}</strong><small>{tx.id}</small></div><div className="tx-grid"><TextValue label="Sender account" value={tx.account_id}/><TextValue label="Recipient" value={tx.recipient_id}/><TextValue label="City" value={tx.city}/><TextValue label="Channel" value={tx.channel.toUpperCase()}/><TextValue label="Device" value={tx.device}/><TextValue label="Time (IST)" value={dateTime(tx.timestamp)}/></div></div>:<Empty title="Select a transaction">Choose one of the five demo scenarios or browse the ledger.</Empty>}
-    <div className="workspace-actions"><button className="button primary full" disabled={!tx||state==='running'||!canAct} onClick={onRun}>{state==='running'?<LoaderCircle className="spin" size={18}/>:<Play size={18} fill="currentColor"/>}{state==='running'?'Investigation running…':result?'Run new investigation':'Run investigation'}</button>{state==='running'&&<button className="button secondary full" disabled={!canCancel} onClick={onCancel}>Cancel investigation</button>}<button className="button secondary full" disabled={state==='running'} onClick={onBrowse}>Browse transaction ledger <ArrowRight size={16}/></button></div>
+    <div className="workspace-actions"><button className="button primary full" disabled={!tx||state==='running'||!canInvestigate} onClick={onRun}>{state==='running'?<LoaderCircle className="spin" size={18}/>:<Play size={18} fill="currentColor"/>}{state==='running'?'Investigation running…':result?'Run new investigation':'Run investigation'}</button>{state==='running'&&<button className="button secondary full" disabled={!canCancel} onClick={onCancel}>Cancel investigation</button>}<button className="button secondary full" disabled={state==='running'} onClick={onBrowse}>Browse transaction ledger <ArrowRight size={16}/></button></div>
    </Card>
    <TraceTimeline trace={trace} state={state} stored={stored} eventCount={eventCount}/>
   </div>
   {result&&<ResultPanel key={"result-"+result.id} result={result} onReview={onReview} canAct={canAct}/>}
-  {result&&canAct&&<button className="button secondary" onClick={onAsk}><Bot size={17}/> Ask assistant about this case</button>}
+  {result&&canInvestigate&&<button className="button secondary" onClick={onAsk}><Bot size={17}/> Ask assistant about this case</button>}
   {result&&<Explanation key={"shap-"+result.id} result={result}/>}
   {result&&<MemoryFeedback key={"memory-"+result.id} result={result} canAct={canAct} onReview={onReview} onOpen={onOpenCase}/>}
   {result&&<RecoveryPanel result={result}/>}

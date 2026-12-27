@@ -1,4 +1,4 @@
-import asyncio,csv,json,tempfile,unittest
+import asyncio,csv,json,tempfile,unittest,secrets
 from pathlib import Path
 from dataclasses import replace
 from threading import Event
@@ -52,7 +52,7 @@ class UpgradeTests(unittest.TestCase):
             self.assertGreaterEqual(ob["sample_size"],5);self.assertGreater(ob["tool_checks"],0)
         self.call(check)
     def test_public_permissions_and_origin(self):
-        settings=replace(self.settings,mode="public",public_origin="https://test.local",session_secret="s"*40,analyst_password="analyst-pass-123",viewer_password="viewer-pass-123")
+        settings=replace(self.settings,mode="public",public_origin="https://test.local",session_secret=secrets.token_urlsafe(32),analyst_password=secrets.token_urlsafe(24),viewer_password=secrets.token_urlsafe(24))
         async def check(c,a):
             path="/api/v1/investigations";payload={"transaction_id":"DEMO-ROUTINE"};origin={"Origin":"https://test.local"}
             self.assertEqual((await c.get("/api/v1/dashboard")).status_code,401)
@@ -74,6 +74,34 @@ class UpgradeTests(unittest.TestCase):
             for _ in range(5):result=await c.post("/api/v1/auth/login",json={"role":"viewer","password":"wrong"},headers=origin)
             self.assertEqual((await c.post("/api/v1/auth/login",json={"role":"viewer","password":"wrong"},headers=origin)).status_code,429)
         self.call(check,settings,"https://test.local")
+    def test_public_guest_opt_in_and_restricted_access(self):
+        base=replace(self.settings,mode="public",public_origin="https://test.local",session_secret=secrets.token_urlsafe(32),analyst_password=secrets.token_urlsafe(24),viewer_password=secrets.token_urlsafe(24))
+        async def disabled(c,a):
+            self.assertFalse((await c.get("/api/v1/auth/session")).json()["demo_access"])
+            self.assertEqual((await c.post("/api/v1/auth/demo",headers={"Origin":"https://test.local"})).status_code,403)
+        self.call(disabled,base,"https://test.local")
+        async def enabled(c,a):
+            headers={"Origin":"https://test.local"}
+            self.assertEqual((await c.get("/api/v1/dashboard")).status_code,401)
+            self.assertEqual((await c.post("/api/v1/auth/demo")).status_code,403)
+            login=await c.post("/api/v1/auth/demo",headers=headers)
+            self.assertEqual(login.status_code,200)
+            self.assertEqual(login.json()["role"],"demo")
+            self.assertIn("HttpOnly",login.headers["set-cookie"])
+            self.assertIn("Secure",login.headers["set-cookie"])
+            self.assertEqual((await c.get("/api/v1/dashboard")).status_code,200)
+            r=await c.post("/api/v1/investigations",json={"transaction_id":"DEMO-ROUTINE"},headers=headers)
+            self.assertEqual(r.status_code,201,r.text)
+            iid=r.json()["id"]
+            self.assertTrue(r.json()["verified"])
+            self.assertEqual((await c.post("/api/v1/assistant/query",json={"question":"Summarize this case","case_ids":[iid]},headers=headers)).status_code,200)
+            for path in ("/api/v1/investigations/"+iid+"/review","/api/v1/investigations/"+iid+"/feedback","/api/v1/notifications/1/read","/api/v1/transactions","/api/v1/simulator/tick"):
+                self.assertEqual((await c.post(path,json={},headers=headers)).status_code,403,path)
+            self.assertEqual((await c.get("/api/v1/investigations/"+iid+"/report.pdf")).status_code,200)
+            self.assertEqual((await c.post("/api/v1/auth/logout",headers=headers)).status_code,200)
+            self.assertEqual((await c.get("/api/v1/dashboard")).status_code,401)
+        self.call(enabled,replace(base,public_demo_access=True),"https://test.local")
+        with self.assertRaises(ValueError):create_app(replace(base,public_demo_access=True,assistant_llm=True))
     def test_bad_public_config_fails_closed(self):
         with self.assertRaises(ValueError):create_app(replace(self.settings,mode="public"))
     def test_cooperative_cancel_no_result(self):

@@ -13,6 +13,8 @@ services:
         value: policy
       - key: FINGUARD_ASSISTANT_LLM
         value: "0"
+      - key: FINGUARD_PUBLIC_DEMO_ACCESS
+        value: "1"
       - key: FINGUARD_SESSION_SECRET
         generateValue: true
       - key: FINGUARD_ANALYST_PASSWORD

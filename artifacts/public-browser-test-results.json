@@ -8,7 +8,9 @@
     "logout",
     "analyst sign-in and investigation",
     "secure HttpOnly cookie",
-    "analyst assistant query and viewer assistant restriction"
+    "analyst assistant query and viewer assistant restriction",
+    "passwordless guest investigation and restricted review",
+    "guest assistant query"
   ],
   "page_errors": [],
   "public_deployment_verified": false

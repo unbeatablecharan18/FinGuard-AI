@@ -27,7 +27,7 @@ export type StreamEvent =
  | {type:'run_error';sequence:number;time:string;data:{message:string}};
 export type Page = 'overview'|'transactions'|'investigations'|'agent'|'simulator'|'assistant'|'notifications';
 
-export interface Session {mode:string;role:"analyst"|"viewer"|null;synthetic_creation:boolean}
+export interface Session {mode:string;role:"analyst"|"viewer"|"demo"|null;synthetic_creation:boolean;demo_access?:boolean}
 export interface Observability {sample_size:number;average_duration_ms:number;tool_checks:number;tool_failures:number;tool_failure_rate:number;active_streams:number;cancelled_since_start:number;model:string;frontend:string}
 export interface Feedback {investigation_id:string;category:string;requested_tool:string|null;note:string;created_at:string}
 export interface MemoryCase {case_id:string;transaction_id:string;relationship:string;prior_risk:Risk;review_status:string;feedback:string|null;requested_tool:string|null;feedback_at:string|null}

@@ -11,3 +11,7 @@
 - Windows scripts provided; this final release was tested on Linux, not Windows.
 - Hosting config is deployment-ready scaffolding, not a claim of live public hosting. No paid infrastructure is required by the included Render Blueprint.
 - Phase 5 was not started.
+
+## Judge-access deployment update
+- 58/58 backend tests passed, including opt-in guest authorization, investigation, assistant, report download, logout and restricted mutations. Guest access is policy-only and disabled by default outside the Render Blueprint.
+- 9/9 local protected HTTPS browser checks passed including passwordless guest investigation and assistant; no page errors. The earlier screenshots and video show the original 4.0 workflow; guest access is a deployment-only addition.
