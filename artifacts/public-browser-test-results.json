@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "transport": "local self-signed HTTPS (browser certificate trust bypass only for this test)",
+  "checks": [
+    "viewer sign-in",
+    "read-only viewer controls",
+    "public synthetic creation and simulator controls hidden",
+    "logout",
+    "analyst sign-in and investigation",
+    "secure HttpOnly cookie",
+    "analyst assistant query and viewer assistant restriction"
+  ],
+  "page_errors": [],
+  "public_deployment_verified": false
+}

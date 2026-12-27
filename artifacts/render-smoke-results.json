@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "environment": "local Render-like proxy header simulation; no live host/container verified",
+  "startup_seconds": 3.66,
+  "process_rss_mib_after_checks": 182.0,
+  "checks": [
+    "internal readiness, external application requires HTTPS and exact host",
+    "frontend served, unauthorized protected API and wrong host rejected",
+    "viewer session read-only",
+    "analyst autonomous investigation, wrong origin and public synthetic mutation rejected",
+    "real PDF export and SHAP endpoint"
+  ]
+}

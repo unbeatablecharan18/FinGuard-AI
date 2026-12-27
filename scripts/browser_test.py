@@ -1,0 +1,182 @@
+"""Real Chromium browser checks for the bundled React UI (optional Playwright dev dependency)."""
+import json,os,socket,subprocess,sys,tempfile,time,struct,re
+from pathlib import Path
+import httpx
+from playwright.sync_api import sync_playwright,expect
+
+ROOT=Path(__file__).resolve().parents[1]
+def main():
+    output=ROOT/"artifacts"/"screenshots";output.mkdir(parents=True,exist_ok=True)
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1",0));port=sock.getsockname()[1]
+    with tempfile.TemporaryDirectory() as tmp:
+        env={**os.environ,"FINGUARD_DATA":str(Path(tmp)/"runtime"),"FINGUARD_PLANNER":"policy"}
+        logpath=Path(tmp)/"browser-uvicorn.log"
+        base=f"http://127.0.0.1:{port}"
+        with logpath.open("w+") as log:
+            process=subprocess.Popen([sys.executable,"-m","uvicorn","finguard.api:app","--host","127.0.0.1","--port",str(port)],
+                cwd=ROOT,env=env,stdout=log,stderr=log)
+            try:
+                deadline=time.monotonic()+90
+                while time.monotonic()<deadline:
+                    if process.poll() is not None:raise RuntimeError("Server exited")
+                    try:
+                        if httpx.get(base+"/health",timeout=1,trust_env=False).status_code==200:break
+                    except httpx.HTTPError:pass
+                    time.sleep(.25)
+                else:raise RuntimeError("Server startup timeout")
+                with sync_playwright() as p:
+                    browser=p.chromium.launch(**({"executable_path":os.environ["CHROMIUM_PATH"]} if os.environ.get("CHROMIUM_PATH") else {}),headless=True)
+                    desktop=browser.new_page(viewport={"width":1440,"height":900},device_scale_factor=1)
+                    errors=[];console_errors=[];warnings=[]
+                    desktop.on("pageerror",lambda err:errors.append(str(err)))
+                    desktop.on("console",lambda msg:console_errors.append(msg.text) if msg.type=="error" else warnings.append(msg.text) if msg.type=="warning" else None)
+                    desktop.goto(base+"/",wait_until="networkidle")
+                    expect(desktop.get_by_role("heading",name="Financial risk overview")).to_be_visible()
+                    expect(desktop.locator(".kpi").nth(0)).to_contain_text("15,572")
+                    expect(desktop.locator(".kpi").nth(1)).to_contain_text("0")
+                    desktop.screenshot(path=output/"01-overview-fresh.png",full_page=True,animations="disabled")
+                    desktop.get_by_role("button",name="Start investigation").click()
+                    expect(desktop.get_by_role("heading",name="Investigation workspace")).to_be_visible()
+                    expect(desktop.locator("#demo-select")).to_have_value("DEMO-MULE-NETWORK")
+                    desktop.get_by_role("button",name="Run investigation",exact=True).click()
+                    expect(desktop.get_by_role("heading",name="Investigation outcome")).to_be_visible(timeout=20000)
+                    expect(desktop.locator(".result-grid .risk-badge:visible")).to_have_text("High risk")
+                    expect(desktop.locator(".trace-step")).to_have_count(4)
+                    expect(desktop.locator(".trace-footer")).to_contain_text("10 received events")
+                    expect(desktop.locator(".graph-node")).to_have_count(10,timeout=10000)
+                    desktop.screenshot(path=output/"02-agent-live-trace.png",full_page=True,animations="disabled")
+                    desktop.locator(".graph-node").filter(has_text="AC003").click()
+                    expect(desktop.locator(".graph-selection")).to_contain_text("AC003")
+                    desktop.get_by_role("button",name="View payments").click()
+                    expect(desktop.locator(".graph-payments tbody tr")).to_have_count(1)
+                    desktop.locator(".graph-frame").click(position={"x":12,"y":12})
+                    expect(desktop.locator(".graph-payments tbody tr")).to_have_count(9)
+                    desktop.locator(".evidence-item").filter(has_text="Recipient network").locator("summary").click()
+                    expect(desktop.locator(".evidence-item[open]")).to_contain_text("Referenced transactions")
+                    desktop.locator(".graph-frame").scroll_into_view_if_needed()
+                    desktop.screenshot(path=output/"03-relationship-graph.png",animations="disabled")
+                    desktop.locator("#graph-entity").focus()
+                    desktop.locator("#graph-entity").press("Home")
+                    expect(desktop.locator(".graph-selection")).to_be_visible()
+                    assert desktop.locator("#graph-entity").evaluate("(el) => document.activeElement === el")
+
+                    desktop.locator("#review-note").fill("Synthetic review: shared recipient needs corroboration.")
+                    desktop.once("dialog",lambda d:d.accept())
+                    desktop.get_by_role("button",name="Escalate for manual investigation").click()
+                    expect(desktop.get_by_role("heading",name="Escalated for investigation")).to_be_visible()
+                    desktop.get_by_role("button",name="Transactions",exact=True).click()
+                    desktop.get_by_role("textbox",name="Search transactions").fill("DEMO-ROUTINE")
+                    desktop.get_by_role("button",name="Search",exact=True).click()
+                    expect(desktop.locator("tbody tr")).to_have_count(1)
+                    desktop.get_by_role("button",name="Investigate",exact=True).click()
+                    expect(desktop.locator("#demo-select")).to_have_value("DEMO-ROUTINE")
+                    desktop.get_by_role("button",name="Run investigation",exact=True).click()
+                    expect(desktop.locator(".result-grid .risk-badge:visible")).to_have_text("Low risk",timeout=20000)
+                    expect(desktop.locator(".trace-step")).to_have_count(3)
+                    desktop.get_by_role("button",name="Investigations",exact=True).click()
+                    expect(desktop.locator("tbody tr")).to_have_count(2)
+                    desktop.get_by_role("button",name="Open investigation DEMO-MULE-NETWORK").click()
+                    expect(desktop.locator(".status-badge")).to_contain_text("Saved")
+                    expect(desktop.locator(".review-complete")).to_contain_text("Escalated")
+                    desktop.get_by_role("button",name="Overview",exact=True).click()
+                    expect(desktop.locator(".kpi").nth(1)).to_contain_text("2")
+                    expect(desktop.locator(".kpi").nth(2)).to_contain_text("1")
+                    expect(desktop.locator(".recharts-pie-sector").first).to_be_visible()
+                    desktop.screenshot(path=output/"04-overview-with-results.png",full_page=True,animations="disabled")
+                    desktop.get_by_role("button",name="Transactions",exact=True).click()
+                    desktop.get_by_role("button",name="Add synthetic transaction").click()
+                    expect(desktop.get_by_role("dialog")).to_be_visible()
+                    expect(desktop.get_by_role("combobox",name="Account",exact=True)).to_have_value("AC001")
+                    desktop.get_by_role("spinbutton",name="Amount (INR)").fill("1200")
+                    desktop.get_by_role("button",name="Create & investigate").click()
+                    expect(desktop.locator(".tx-total")).to_contain_text("1,200",timeout=10000)
+                    expect(desktop.locator(".tx-total")).to_contain_text("USER-")
+                    desktop.get_by_role("button",name="Live simulator").click()
+                    expect(desktop.get_by_role("heading",name="Live transaction simulator")).to_be_visible()
+                    desktop.locator("#pattern").select_option("cycle")
+                    desktop.get_by_role("button",name="Generate one transaction").click()
+                    expect(desktop.get_by_role("button",name="Open investigation")).to_be_visible(timeout=20000)
+                    desktop.screenshot(path=output/"07-simulator.png",full_page=True,animations="disabled")
+                    desktop.get_by_role("button",name="Open investigation").click()
+                    expect(desktop.get_by_role("heading",name="Circular-transfer analysis")).to_be_visible()
+                    expect(desktop.locator(".cycle-path")).not_to_be_empty()
+                    with desktop.expect_download() as download:
+                        desktop.get_by_role("link",name="Download PDF evidence report").click()
+                    download.value.save_as(ROOT/"artifacts"/"sample-investigation.pdf")
+                    desktop.screenshot(path=output/"08-circular-analysis.png",full_page=True,animations="disabled")
+                    if errors or console_errors:raise AssertionError({"page_errors":errors,"console_errors":console_errors})
+                    mobile=browser.new_page(viewport={"width":390,"height":844},device_scale_factor=1,is_mobile=True,has_touch=True)
+                    mobile.on("pageerror",lambda e:errors.append(str(e)))
+                    mobile.goto(base+"/",wait_until="networkidle")
+                    expect(mobile.get_by_role("heading",name="Financial risk overview")).to_be_visible()
+                    assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth+1"),"Mobile overview overflows viewport"
+                    expect(mobile.locator(".recharts-pie-sector").first).to_be_visible()
+                    mobile.screenshot(path=output/"05-mobile-overview.png",full_page=True,animations="disabled")
+                    assert struct.unpack(">I",(output/"05-mobile-overview.png").read_bytes()[16:20])[0]==390,"Screenshot overflows mobile viewport"
+                    mobile.get_by_role("button",name="Open navigation").click()
+                    mobile.get_by_role("button",name="Agent workspace",exact=True).click()
+                    expect(mobile.get_by_role("heading",name="Investigation workspace")).to_be_visible()
+                    mobile.get_by_role("button",name="Run investigation",exact=True).click()
+                    expect(mobile.locator(".result-grid .risk-badge:visible")).to_have_text("High risk",timeout=20000)
+                    assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth+1"),"Mobile agent overflows viewport"
+                    mobile.screenshot(path=output/"06-mobile-agent.png",full_page=True,animations="disabled")
+                    assert struct.unpack(">I",(output/"06-mobile-agent.png").read_bytes()[16:20])[0]==390,"Agent screenshot overflows viewport"
+                    # New 4.0 interactions, tested after the original regression checks.
+                    expect(desktop.get_by_role("heading",name="Multi-hop network intelligence")).to_be_visible()
+                    expect(desktop.locator(".path-nodes").first).to_be_visible()
+                    desktop.get_by_role("button",name="Calculate SHAP explanation").click()
+                    expect(desktop.locator(".shap-row")).to_have_count(12,timeout=20000)
+                    expect(desktop.locator(".shap-metrics")).to_contain_text("Passed")
+                    desktop.locator(".shap-rows").scroll_into_view_if_needed()
+                    desktop.screenshot(path=output/"10-shap-explanation.png",animations="disabled")
+                    desktop.get_by_role("button",name="Ask assistant about this case").click()
+                    expect(desktop.get_by_role("heading",name="Investigation assistant")).to_be_visible()
+                    desktop.get_by_role("button",name="Why was this case flagged?").click()
+                    expect(desktop.locator(".assistant-reply").first).to_contain_text("Explanation of the selected investigation")
+                    expect(desktop.locator(".fact-link").first).to_be_visible()
+                    desktop.screenshot(path=output/"11-grounded-assistant.png",full_page=True,animations="disabled")
+                    desktop.get_by_role("button",name="Summarize today's investigations").click()
+                    expect(desktop.locator(".assistant-reply").first).to_contain_text("IST:")
+                    desktop.get_by_role("button",name="Which cases require immediate attention?").click()
+                    expect(desktop.locator(".assistant-reply").first).to_contain_text("pending cases")
+                    desktop.get_by_role("button",name=re.compile("^Notifications")).click()
+                    expect(desktop.get_by_role("heading",name="Notification centre")).to_be_visible()
+                    expect(desktop.locator(".notice.unread").first).to_be_visible()
+                    notice_id=desktop.locator(".notice.unread").first.get_attribute("data-notice-id")
+                    first_notice=desktop.locator(f'[data-notice-id="{notice_id}"]')
+                    first_notice.get_by_role("button",name="Mark read").click()
+                    expect(first_notice).not_to_have_class(re.compile("unread"))
+                    desktop.screenshot(path=output/"12-notifications.png",full_page=True,animations="disabled")
+                    desktop.get_by_role("button",name="Agent workspace",exact=True).click()
+                    desktop.locator("#demo-select").select_option("DEMO-ROUTINE")
+                    desktop.get_by_role("button",name="Run investigation",exact=True).click()
+                    expect(desktop.get_by_role("heading",name="Agent feedback")).to_be_visible()
+                    desktop.locator("#feedback-category").select_option("needs_more_evidence")
+                    desktop.locator("#feedback-tool").select_option("device_geo")
+                    desktop.locator("#feedback-note").fill("Please corroborate the device baseline.")
+                    desktop.get_by_role("button",name="Save agent feedback").click()
+                    expect(desktop.locator(".feedback-saved")).to_contain_text("Needs More Evidence")
+                    desktop.get_by_role("button",name="Run new investigation").click()
+                    expect(desktop.locator(".memory-callout")).to_contain_text("Device & location",timeout=20000)
+                    expect(desktop.locator(".timeline")).to_contain_text("Memory Followup")
+                    expect(desktop.locator(".memory-list")).to_contain_text("DEMO-ROUTINE")
+                    desktop.locator(".intelligence-grid").scroll_into_view_if_needed()
+                    desktop.screenshot(path=output/"13-agent-memory.png",animations="disabled")
+                    mobile.get_by_role("button",name="Open navigation").click()
+                    mobile.get_by_role("button",name="Investigation assistant").click()
+                    expect(mobile.get_by_role("heading",name="Investigation assistant")).to_be_visible()
+                    mobile.get_by_role("button",name="Explain common fraud patterns").click()
+                    expect(mobile.locator(".assistant-reply")).to_contain_text("Common synthetic screening")
+                    assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth+1"),"Mobile assistant overflows viewport"
+                    mobile.screenshot(path=output/"14-mobile-assistant.png",full_page=True,animations="disabled")
+                    assert not errors and not console_errors,(errors,console_errors)
+                    browser.close()
+                    assert not errors,errors
+                    report={"status":"passed","browser":"Chromium","desktop":"1440x900","mobile":"390x844","checks":["initial real dashboard counts","start streaming investigation","completed tool trace and event count","interactive graph node selection","payment table and evidence expansion","review persistence","search and investigate transaction","risk count updates","saved investigation playback","create fictional transaction","mobile navigation and live run","mobile viewport overflow","cycle simulator and persisted evidence","PDF download","keyboard graph entity selection","multi-hop path UI","exact SHAP visualization","grounded assistant case explanation and citations","daily summary and priority assistant queries","persistent notifications and mark read","feedback submission and memory-driven follow-up","mobile assistant and viewport"],"page_errors":errors,"console_errors":console_errors,"console_warnings":warnings}
+                    print(json.dumps(report,indent=2))
+            finally:
+                process.terminate()
+                try:process.wait(timeout=10)
+                except subprocess.TimeoutExpired:process.kill();process.wait()
+if __name__=="__main__":main()

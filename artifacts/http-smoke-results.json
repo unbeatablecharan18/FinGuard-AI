@@ -1,0 +1,85 @@
+{
+  "fresh_runtime": true,
+  "transport": "real localhost HTTP / Uvicorn",
+  "health": {
+    "status": "ok",
+    "database": "ready",
+    "model": "ready",
+    "frontend": "ready",
+    "planner": "policy"
+  },
+  "cases": [
+    {
+      "id": "DEMO-ROUTINE",
+      "risk": "low",
+      "tools": [
+        "model_screen",
+        "behavior_profile",
+        "verify"
+      ],
+      "verified": true
+    },
+    {
+      "id": "DEMO-ACCOUNT-TAKEOVER",
+      "risk": "high",
+      "tools": [
+        "model_screen",
+        "behavior_profile",
+        "device_geo",
+        "recipient_network",
+        "verify"
+      ],
+      "verified": true
+    },
+    {
+      "id": "DEMO-MULE-NETWORK",
+      "risk": "high",
+      "tools": [
+        "model_screen",
+        "behavior_profile",
+        "recipient_network",
+        "verify"
+      ],
+      "verified": true
+    },
+    {
+      "id": "DEMO-VELOCITY",
+      "risk": "high",
+      "tools": [
+        "model_screen",
+        "behavior_profile",
+        "velocity",
+        "recipient_network",
+        "verify"
+      ],
+      "verified": true
+    },
+    {
+      "id": "DEMO-AMBIGUOUS",
+      "risk": "medium",
+      "tools": [
+        "model_screen",
+        "behavior_profile",
+        "velocity",
+        "verify"
+      ],
+      "verified": true
+    }
+  ],
+  "streaming_endpoint": {
+    "events": 10,
+    "tools": 4,
+    "result_persisted": true
+  },
+  "bundled_frontend": "passed",
+  "simulator_pdf_observability": "passed",
+  "phase4": {
+    "shap_additivity": true,
+    "assistant_grounded": true,
+    "notifications_and_feedback": true,
+    "memory_followup": true
+  },
+  "review_endpoint": "passed",
+  "validation": "passed",
+  "status": "passed"
+}

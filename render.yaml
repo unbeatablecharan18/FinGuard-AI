@@ -1,0 +1,21 @@
+# Free service only; no paid disk, database, or external model.
+services:
+  - type: web
+    runtime: docker
+    name: finguard-ai
+    plan: free
+    dockerfilePath: ./Dockerfile.render
+    healthCheckPath: /healthz
+    envVars:
+      - key: FINGUARD_MODE
+        value: public
+      - key: FINGUARD_PLANNER
+        value: policy
+      - key: FINGUARD_ASSISTANT_LLM
+        value: "0"
+      - key: FINGUARD_SESSION_SECRET
+        generateValue: true
+      - key: FINGUARD_ANALYST_PASSWORD
+        sync: false
+      - key: FINGUARD_VIEWER_PASSWORD
+        sync: false

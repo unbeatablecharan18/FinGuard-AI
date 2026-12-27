@@ -1,0 +1,12 @@
+{
+  "seed": 26122026,
+  "accounts": 90,
+  "transactions": 15572,
+  "demo_cases": [
+    "DEMO-ROUTINE",
+    "DEMO-ACCOUNT-TAKEOVER",
+    "DEMO-MULE-NETWORK",
+    "DEMO-VELOCITY",
+    "DEMO-AMBIGUOUS"
+  ]
+}

@@ -1,0 +1,15 @@
+# Single-process, CPU-only free-tier demo. Uses the already-built, tested dashboard.
+FROM python:3.12-slim
+ENV PYTHONUNBUFFERED=1 FINGUARD_MODE=public FINGUARD_DATA=/data \
+    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 LOKY_MAX_CPU_COUNT=1
+WORKDIR /app
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt && useradd --create-home --uid 10001 appuser \
+    && mkdir /data /opt/finguard-seed && chown appuser:appuser /data /opt/finguard-seed
+COPY finguard/ ./finguard/
+COPY frontend/dist/ ./frontend/dist/
+USER appuser
+# Generate a fresh fictional data/model seed at build time; avoids slow free-instance cold starts.
+RUN FINGUARD_MODE=local FINGUARD_DATA=/opt/finguard-seed python -m finguard.bootstrap
+EXPOSE 10000
+CMD ["python","-m","finguard.render_start"]

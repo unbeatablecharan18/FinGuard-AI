@@ -1,0 +1,11 @@
+FinGuard AI | synthetic demonstration
+DEMO-ROUTINE             low          points=  0 verified=True
+  -> model_screen -> behavior_profile -> verify
+DEMO-ACCOUNT-TAKEOVER    high         points= 80 verified=True
+  -> model_screen -> behavior_profile -> device_geo -> recipient_network -> verify
+DEMO-MULE-NETWORK        high         points= 46 verified=True
+  -> model_screen -> behavior_profile -> recipient_network -> verify
+DEMO-VELOCITY            high         points= 32 verified=True
+  -> model_screen -> behavior_profile -> velocity -> recipient_network -> verify
+DEMO-AMBIGUOUS           medium       points= 20 verified=True
+  -> model_screen -> behavior_profile -> velocity -> verify

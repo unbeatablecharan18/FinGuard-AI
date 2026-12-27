@@ -1,0 +1,10 @@
+export const money=(x:number)=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2,minimumFractionDigits:2}).format(x);
+export const number=(x:number)=>new Intl.NumberFormat('en-IN').format(x);
+export const pct=(x:number|null|undefined)=>x==null?'—':`${(x*100).toFixed(1)}%`;
+export const dateTime=(x:number|string)=>new Intl.DateTimeFormat('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}).format(new Date(typeof x==='number'?x*1000:x));
+export const dateShort=(x:string)=>new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(x+'T00:00:00Z'));
+export const title=(s:string)=>s.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+export const cut=(s:string,n=24)=>s.length>n?s.slice(0,n-1)+'…':s;
+export const toolNames:Record<string,string>={model_screen:'ML screening',behavior_profile:'Behaviour analysis',velocity:'Velocity analysis',device_geo:'Device & location',recipient_network:'Recipient network',verify:'Evidence verification'};
+export const recommendations:Record<string,string>={monitor:'Monitor transaction',human_review:'Human review',prioritize_human_review:'Prioritize human review',request_additional_evidence:'Request additional evidence'};
+export const riskLabels:Record<string,string>={low:'Low risk',medium:'Medium risk',high:'High risk',inconclusive:'Inconclusive'};

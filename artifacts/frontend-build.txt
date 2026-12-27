@@ -1,0 +1,35 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> finguard-ai-dashboard@0.4.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 2869 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                           0.66 kB │ gzip:   0.39 kB
+dist/assets/agent-BNjmgm1_.css           16.03 kB │ gzip:   2.71 kB
+dist/assets/index-C3DWnS48.css           36.01 kB │ gzip:   8.64 kB
+dist/assets/loader-circle-pVOmPZ1-.js     0.19 kB │ gzip:   0.18 kB
+dist/assets/arrow-up-right-DKA9R5gs.js    0.19 kB │ gzip:   0.17 kB
+dist/assets/scan-search-GUPuiVyE.js       0.41 kB │ gzip:   0.27 kB
+dist/assets/simulator-Sh2kC4Uq.js         3.02 kB │ gzip:   1.29 kB
+dist/assets/assistant-Ceh8nrZu.js         7.03 kB │ gzip:   2.62 kB
+dist/assets/transactions-C9viXMOI.js      8.20 kB │ gzip:   2.68 kB
+dist/assets/d3-interpolate-DgAKIUky.js   16.36 kB │ gzip:   6.76 kB
+dist/assets/index-CxDv3F_y.js           245.29 kB │ gzip:  78.09 kB
+dist/assets/agent-DaE1VLAK.js           259.18 kB │ gzip:  86.44 kB
+dist/assets/overview-CYQm3Mgg.js        426.59 kB │ gzip: 118.69 kB
+
+[MODULE_LEVEL_DIRECTIVE] The semantics of the module level directive "use no memo" in "node_modules/react-compiler-runtime/dist/index.js" may not be preserved when bundling.
+    ╭─[ node_modules/react-compiler-runtime/dist/index.js:14:1 ]
+    │
+ 14 │ "use no memo";
+    │ ───────┬──────  
+    │        ╰──────── module level directive may not be preserved
+    │ 
+    │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+────╯
+
+✓ built in 3.34s

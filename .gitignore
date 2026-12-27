@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+runtime/
+artifacts/*.joblib
+artifacts/*.sqlite*
+.DS_Store
+frontend/node_modules/
+frontend/.vite/
+frontend/.vite-temp/
+.env.*
+!.env.example

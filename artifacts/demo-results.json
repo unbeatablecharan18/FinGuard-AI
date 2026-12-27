@@ -1,0 +1,1357 @@
+[
+  {
+    "id": "INV-9a24d548686e4acf938c",
+    "transaction_id": "DEMO-ROUTINE",
+    "created_at": "2026-12-27T09:45:08.058485+00:00",
+    "dataset": "synthetic_demo",
+    "status": "completed",
+    "risk_level": "low",
+    "risk_points": 0,
+    "recommendation": "monitor",
+    "human_review_required": false,
+    "model_score": 0.00438131,
+    "model_probability": 0.00438131,
+    "calibration_scope": "synthetic benchmark only",
+    "agent_roles": [
+      "Behavior agent",
+      "Screening agent",
+      "Verification agent"
+    ],
+    "model_threshold": 0.28768535,
+    "model_flagged": false,
+    "signals": [],
+    "evidence": [
+      {
+        "id": "E-model_screen",
+        "tool": "model_screen",
+        "summary": "Model did not cross its screening threshold.",
+        "details": {
+          "model_score": 0.00438131,
+          "screen_threshold": 0.28768535,
+          "flagged": false,
+          "model_version": "finguard-rf-calibrated-2.0",
+          "calibration_scope": "synthetic benchmark only",
+          "recipient_is_account": false,
+          "observed_features": {
+            "log_amount": 8.743100918873113,
+            "amount_ratio": 0.9000007181276974,
+            "city_mismatch": 0,
+            "new_device": 0,
+            "new_recipient_30d": 0,
+            "count_1h": 0,
+            "sum_ratio_1h": 0.0,
+            "count_24h": 0,
+            "unique_senders_24h": 0,
+            "log_recipient_volume_24h": 0.0,
+            "night": 0,
+            "history_count_30d": 71
+          }
+        },
+        "signals": [],
+        "references": [
+          "DEMO-ROUTINE"
+        ],
+        "limitations": [
+          "Calibrated on fictional data only; not a real-world fraud probability.",
+          "A model flag is a screening signal, not proof of fraud."
+        ]
+      },
+      {
+        "id": "E-behavior_profile",
+        "tool": "behavior_profile",
+        "summary": "Amount is 0.90x the account baseline; recipient observed previously.",
+        "details": {
+          "account_id": "AC001",
+          "amount": 6266.3,
+          "baseline_amount": 6962.55,
+          "amount_ratio": 0.9,
+          "history_count_30d": 71,
+          "previous_payments_to_recipient": 5
+        },
+        "signals": [],
+        "references": [
+          "DEMO-ROUTINE",
+          "T0011827",
+          "T0012042",
+          "T0012646",
+          "T0013301"
+        ],
+        "limitations": [
+          "The account baseline is synthetic onboarding information."
+        ]
+      },
+      {
+        "id": "E-verify",
+        "tool": "verify",
+        "summary": "Evidence reference, chronology and selected source consistency checks passed.",
+        "details": {
+          "reference_checks": 6,
+          "invalid_references": [],
+          "invalid_tools": [],
+          "consistency_issues": [],
+          "passed": true
+        },
+        "signals": [],
+        "references": [
+          "DEMO-ROUTINE"
+        ],
+        "limitations": [
+          "Checks source existence, chronology and selected record fields; not external ground truth or all semantic claims."
+        ]
+      }
+    ],
+    "trace": [
+      {
+        "attempt": 1,
+        "step": 1,
+        "agent": "Screening agent",
+        "tool": "model_screen",
+        "planner": "policy",
+        "reason": "Obtain the model's point-in-time screening result.",
+        "eligible_tools": [
+          "model_screen"
+        ],
+        "started_at": "2026-12-27T09:45:07.986266+00:00",
+        "status": "completed",
+        "evidence_id": "E-model_screen",
+        "summary": "Model did not cross its screening threshold.",
+        "duration_ms": 70.41,
+        "finished_at": "2026-12-27T09:45:08.056700+00:00"
+      },
+      {
+        "attempt": 1,
+        "step": 2,
+        "agent": "Behavior agent",
+        "tool": "behavior_profile",
+        "planner": "policy",
+        "reason": "Compare amount and payee with the account's historical baseline.",
+        "eligible_tools": [
+          "behavior_profile"
+        ],
+        "started_at": "2026-12-27T09:45:08.056737+00:00",
+        "status": "completed",
+        "evidence_id": "E-behavior_profile",
+        "summary": "Amount is 0.90x the account baseline; recipient observed previously.",
+        "duration_ms": 0.05,
+        "finished_at": "2026-12-27T09:45:08.056793+00:00"
+      },
+      {
+        "attempt": 1,
+        "step": 3,
+        "agent": "Verification agent",
+        "tool": "verify",
+        "planner": "policy",
+        "reason": "Validate the evidence references and event chronology before reporting.",
+        "eligible_tools": [
+          "verify"
+        ],
+        "started_at": "2026-12-27T09:45:08.056804+00:00",
+        "status": "completed",
+        "evidence_id": "E-verify",
+        "summary": "Evidence reference, chronology and selected source consistency checks passed.",
+        "duration_ms": 1.61,
+        "finished_at": "2026-12-27T09:45:08.058425+00:00"
+      }
+    ],
+    "failed_tools": {},
+    "memory": {
+      "cases": [],
+      "requested_tools": [],
+      "unavailable": false
+    },
+    "recoveries": [],
+    "recovery_attempts": 0,
+    "feedback": null,
+    "pending_tools": [],
+    "verified": true,
+    "planner_requested": "policy",
+    "planner_used": [
+      "policy"
+    ],
+    "limitations": [
+      "Fictional dataset and synthetic-only model evaluation; not suitable for real financial decisions.",
+      "Risk points are heuristic weights; model probability is calibrated on fictional data only.",
+      "No account freezing, payment blocking, money movement or customer-facing enforcement is performed.",
+      "A suspicious pattern does not establish fraud; final determinations require authorized human review."
+    ],
+    "elapsed_ms": 72.96,
+    "review": {
+      "review_status": "pending",
+      "review_note": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "id": "INV-e2c86507aff9401ca6a3",
+    "transaction_id": "DEMO-ACCOUNT-TAKEOVER",
+    "created_at": "2026-12-27T09:45:08.121460+00:00",
+    "dataset": "synthetic_demo",
+    "status": "completed",
+    "risk_level": "high",
+    "risk_points": 80,
+    "recommendation": "prioritize_human_review",
+    "human_review_required": true,
+    "model_score": 0.94432201,
+    "model_probability": 0.94432201,
+    "calibration_scope": "synthetic benchmark only",
+    "agent_roles": [
+      "Behavior agent",
+      "Network agent",
+      "Screening agent",
+      "Verification agent"
+    ],
+    "model_threshold": 0.28768535,
+    "model_flagged": true,
+    "signals": [
+      {
+        "code": "AMOUNT_DEVIATION",
+        "weight": 35,
+        "description": "Amount at least 6x the fictional account baseline.",
+        "evidence_id": "E-behavior_profile"
+      },
+      {
+        "code": "DEVICE_GEO_CHANGE",
+        "weight": 33,
+        "description": "Both device and city differ from the account baseline.",
+        "evidence_id": "E-device_geo"
+      },
+      {
+        "code": "NEW_RECIPIENT",
+        "weight": 12,
+        "description": "No payment to this recipient observed in the prior 30 days.",
+        "evidence_id": "E-behavior_profile"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E-model_screen",
+        "tool": "model_screen",
+        "summary": "Model flagged the transaction for investigation.",
+        "details": {
+          "model_score": 0.94432201,
+          "screen_threshold": 0.28768535,
+          "flagged": true,
+          "model_version": "finguard-rf-calibrated-2.0",
+          "calibration_scope": "synthetic benchmark only",
+          "recipient_is_account": false,
+          "observed_features": {
+            "log_amount": 11.233091316843208,
+            "amount_ratio": 11.0,
+            "city_mismatch": 1,
+            "new_device": 1,
+            "new_recipient_30d": 1,
+            "count_1h": 0,
+            "sum_ratio_1h": 0.0,
+            "count_24h": 2,
+            "unique_senders_24h": 0,
+            "log_recipient_volume_24h": 0.0,
+            "night": 0,
+            "history_count_30d": 63
+          }
+        },
+        "signals": [],
+        "references": [
+          "DEMO-ACCOUNT-TAKEOVER"
+        ],
+        "limitations": [
+          "Calibrated on fictional data only; not a real-world fraud probability.",
+          "A model flag is a screening signal, not proof of fraud."
+        ]
+      },
+      {
+        "id": "E-behavior_profile",
+        "tool": "behavior_profile",
+        "summary": "Amount is 11.00x the account baseline; recipient not observed in 30-day history.",
+        "details": {
+          "account_id": "AC002",
+          "amount": 75589.91,
+          "baseline_amount": 6871.81,
+          "amount_ratio": 11.0,
+          "history_count_30d": 63,
+          "previous_payments_to_recipient": 0
+        },
+        "signals": [
+          {
+            "code": "AMOUNT_DEVIATION",
+            "weight": 35,
+            "description": "Amount at least 6x the fictional account baseline."
+          },
+          {
+            "code": "NEW_RECIPIENT",
+            "weight": 12,
+            "description": "No payment to this recipient observed in the prior 30 days."
+          }
+        ],
+        "references": [
+          "DEMO-ACCOUNT-TAKEOVER"
+        ],
+        "limitations": [
+          "The account baseline is synthetic onboarding information."
+        ]
+      },
+      {
+        "id": "E-device_geo",
+        "tool": "device_geo",
+        "summary": "Device and location compared with the fictional account baseline.",
+        "details": {
+          "observed_device": "DEV-NEW-DEMO",
+          "usual_device": "DEV-AC002",
+          "observed_city": "Bengaluru",
+          "home_city": "Hyderabad",
+          "device_changed": true,
+          "city_changed": true
+        },
+        "signals": [
+          {
+            "code": "DEVICE_GEO_CHANGE",
+            "weight": 33,
+            "description": "Both device and city differ from the account baseline."
+          }
+        ],
+        "references": [
+          "DEMO-ACCOUNT-TAKEOVER"
+        ],
+        "limitations": [
+          "City/device change alone can be legitimate; no GPS or actual identity verification."
+        ]
+      },
+      {
+        "id": "E-recipient_network",
+        "tool": "recipient_network",
+        "summary": "Recipient received payments from 0 distinct other accounts in the prior 24 hours.",
+        "details": {
+          "recipient_id": "EXT-DEMO",
+          "prior_distinct_other_accounts": 0,
+          "prior_transaction_count": 0,
+          "prior_total_amount": 0,
+          "graph": {
+            "edges": [
+              {
+                "source": "AC002",
+                "target": "EXT-DEMO",
+                "amount": 75589.91,
+                "transaction_id": "DEMO-ACCOUNT-TAKEOVER",
+                "timestamp": 1773748860
+              }
+            ],
+            "truncated": false
+          }
+        },
+        "signals": [],
+        "references": [
+          "DEMO-ACCOUNT-TAKEOVER"
+        ],
+        "limitations": [
+          "Shared recipients may be legitimate merchants. Fan-in is a review signal, not proof of collusion.",
+          "Graph contains at most 25 edges; aggregate counts use the full window."
+        ]
+      },
+      {
+        "id": "E-verify",
+        "tool": "verify",
+        "summary": "Evidence reference, chronology and selected source consistency checks passed.",
+        "details": {
+          "reference_checks": 4,
+          "invalid_references": [],
+          "invalid_tools": [],
+          "consistency_issues": [],
+          "passed": true
+        },
+        "signals": [],
+        "references": [
+          "DEMO-ACCOUNT-TAKEOVER"
+        ],
+        "limitations": [
+          "Checks source existence, chronology and selected record fields; not external ground truth or all semantic claims."
+        ]
+      }
+    ],
+    "trace": [
+      {
+        "attempt": 1,
+        "step": 1,
+        "agent": "Screening agent",
+        "tool": "model_screen",
+        "planner": "policy",
+        "reason": "Obtain the model's point-in-time screening result.",
+        "eligible_tools": [
+          "model_screen"
+        ],
+        "started_at": "2026-12-27T09:45:08.059293+00:00",
+        "status": "completed",
+        "evidence_id": "E-model_screen",
+        "summary": "Model flagged the transaction for investigation.",
+        "duration_ms": 61.37,
+        "finished_at": "2026-12-27T09:45:08.120703+00:00"
+      },
+      {
+        "attempt": 1,
+        "step": 2,
+        "agent": "Behavior agent",
+        "tool": "behavior_profile",
+        "planner": "policy",
+        "reason": "Compare amount and payee with the account's historical baseline.",
+        "eligible_tools": [
+          "behavior_profile"
+        ],
+        "started_at": "2026-12-27T09:45:08.120740+00:00",
+        "status": "completed",
+        "evidence_id": "E-behavior_profile",
+        "summary": "Amount is 11.00x the account baseline; recipient not observed in 30-day history.",
+        "duration_ms": 0.05,
+        "finished_at": "2026-12-27T09:45:08.120798+00:00"
+      },
+      {
+        "attempt": 1,
+        "step": 3,
+        "agent": "Behavior agent",
+        "tool": "device_geo",
+        "planner": "policy",
+        "reason": "Compare observed device and city with account baseline.",
+        "eligible_tools": [
+          "device_geo",
+          "recipient_network"
+        ],
+        "started_at": "2026-12-27T09:45:08.120808+00:00",
+        "status": "completed",
+        "evidence_id": "E-device_geo",
+        "summary": "Device and location compared with the fictional account baseline.",
+        "duration_ms": 0.01,
+        "finished_at": "2026-12-27T09:45:08.120819+00:00"
+      },
+      {
+        "attempt": 1,
+        "step": 4,
+        "agent": "Network agent",
+        "tool": "recipient_network",
+        "planner": "policy",
+        "reason": "Investigate recipient novelty, shared recipients or correlated activity.",
+        "eligible_tools": [
+          "recipient_network"
+        ],
+        "started_at": "2026-12-27T09:45:08.120827+00:00",
+        "status": "completed",
+        "evidence_id": "E-recipient_network",
+        "summary": "Recipient received payments from 0 distinct other accounts in the prior 24 hours.",
+        "duration_ms": 0.02,
+        "finished_at": "2026-12-27T09:45:08.120847+00:00"
+      },
+      {
+        "attempt": 1,
+        "step": 5,
+        "agent": "Verification agent",
+        "tool": "verify",
+        "planner": "policy",
+        "reason": "Validate the evidence references and event chronology before reporting.",
+        "eligible_tools": [
+          "verify"
+        ],
+        "started_at": "2026-12-27T09:45:08.120854+00:00",
+        "status": "completed",
+        "evidence_id": "E-verify",
+        "summary": "Evidence reference, chronology and selected source consistency checks passed.",
+        "duration_ms": 0.52,
+        "finished_at": "2026-12-27T09:45:08.121384+00:00"
+      }
+    ],
+    "failed_tools": {},
+    "memory": {
+      "cases": [],
+      "requested_tools": [],
+      "unavailable": false
+    },
+    "recoveries": [],
+    "recovery_attempts": 0,
+    "feedback": null,
+    "pending_tools": [],
+    "verified": true,
+    "planner_requested": "policy",
+    "planner_used": [
+      "policy"
+    ],
+    "limitations": [
+      "Fictional dataset and synthetic-only model evaluation; not suitable for real financial decisions.",
+      "Risk points are heuristic weights; model probability is calibrated on fictional data only.",
+      "No account freezing, payment blocking, money movement or customer-facing enforcement is performed.",
+      "A suspicious pattern does not establish fraud; final determinations require authorized human review."
+    ],
+    "elapsed_ms": 62.69,
+    "review": {
+      "review_status": "pending",
+      "review_note": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "id": "INV-d3e8aaf7035a45138771",
+    "transaction_id": "DEMO-MULE-NETWORK",
+    "created_at": "2026-12-27T09:45:08.188274+00:00",
+    "dataset": "synthetic_demo",
+    "status": "completed",
+    "risk_level": "high",
+    "risk_points": 46,
+    "recommendation": "prioritize_human_review",
+    "human_review_required": true,
+    "model_score": 0.81118002,
+    "model_probability": 0.81118002,
+    "calibration_scope": "synthetic benchmark only",
+    "agent_roles": [
+      "Behavior agent",
+      "Network agent",
+      "Screening agent",
+      "Verification agent"
+    ],
+    "model_threshold": 0.28768535,
+    "model_flagged": true,
+    "signals": [
+      {
+        "code": "RECIPIENT_FAN_IN",
+        "weight": 34,
+        "description": "Five or more distinct other accounts paid this recipient in the prior 24 hours.",
+        "evidence_id": "E-recipient_network"
+      },
+      {
+        "code": "NEW_RECIPIENT",
+        "weight": 12,
+        "description": "No payment to this recipient observed in the prior 30 days.",
+        "evidence_id": "E-behavior_profile"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E-model_screen",
+        "tool": "model_screen",
+        "summary": "Model flagged the transaction for investigation.",
+        "details": {
+          "model_score": 0.81118002,
+          "screen_threshold": 0.28768535,
+          "flagged": true,
+          "model_version": "finguard-rf-calibrated-2.0",
+          "calibration_scope": "synthetic benchmark only",
+          "recipient_is_account": false,
+          "observed_features": {
+            "log_amount": 8.571624556904275,
+            "amount_ratio": 2.399998181371791,
+            "city_mismatch": 0,
+            "new_device": 0,
+            "new_recipient_30d": 1,
+            "count_1h": 0,
+            "sum_ratio_1h": 0.0,
+            "count_24h": 2,
+            "unique_senders_24h": 8,
+            "log_recipient_volume_24h": 11.212992387810303,
+            "night": 0,
+            "history_count_30d": 68
+          }
+        },
+        "signals": [],
+        "references": [
+          "DEMO-MULE-NETWORK"
+        ],
+        "limitations": [
+          "Calibrated on fictional data only; not a real-world fraud probability.",
+          "A model flag is a screening signal, not proof of fraud."
+        ]
+      },
+      {
+        "id": "E-behavior_profile",
+        "tool": "behavior_profile",
+        "summary": "Amount is 2.40x the account baseline; recipient not observed in 30-day history.",
+        "details": {
+          "account_id": "AC003",
+          "amount": 5278.7,
+          "baseline_amount": 2199.46,
+          "amount_ratio": 2.4,
+          "history_count_30d": 68,
+          "previous_payments_to_recipient": 0
+        },
+        "signals": [
+          {
+            "code": "NEW_RECIPIENT",
+            "weight": 12,
+            "description": "No payment to this recipient observed in the prior 30 days."
+          }
+        ],
+        "references": [
+          "DEMO-MULE-NETWORK"
+        ],
+        "limitations": [
+          "The account baseline is synthetic onboarding information."
+        ]
+      },
+      {
+        "id": "E-recipient_network",
+        "tool": "recipient_network",
+        "summary": "Recipient received payments from 8 distinct other accounts in the prior 24 hours.",
+        "details": {
+          "recipient_id": "NETWORK-DEMO",
+          "prior_distinct_other_accounts": 8,
+          "prior_transaction_count": 8,
+          "prior_total_amount": 74085.78,
+          "graph": {
+            "edges": [
+              {
+                "source": "AC013",
+                "target": "NETWORK-DEMO",
+                "amount": 6994.82,
+                "transaction_id": "DEMO-NET-PRE-7",
+                "timestamp": 1773747520
+              },
+              {
+                "source": "AC012",
+                "target": "NETWORK-DEMO",
+                "amount": 4692.28,
+                "transaction_id": "DEMO-NET-PRE-6",
+                "timestamp": 1773747560
+              },
+              {
+                "source": "AC011",
+                "target": "NETWORK-DEMO",
+                "amount": 13778.48,
+                "transaction_id": "DEMO-NET-PRE-5",
+                "timestamp": 1773747600
+              },
+              {
+                "source": "AC010",
+                "target": "NETWORK-DEMO",
+                "amount": 3490.46,
+                "transaction_id": "DEMO-NET-PRE-4",
+                "timestamp": 1773747640
+              },
+              {
+                "source": "AC009",
+                "target": "NETWORK-DEMO",
+                "amount": 13882.7,
+                "transaction_id": "DEMO-NET-PRE-3",
+                "timestamp": 1773747680
+              },
+              {
+                "source": "AC008",
+                "target": "NETWORK-DEMO",
+                "amount": 16722.14,
+                "transaction_id": "DEMO-NET-PRE-2",
+                "timestamp": 1773747720
+              },
+              {
+                "source": "AC007",
+                "target": "NETWORK-DEMO",
+                "amount": 11738.12,
+                "transaction_id": "DEMO-NET-PRE-1",
+                "timestamp": 1773747760
+              },
+              {
+                "source": "AC006",
+                "target": "NETWORK-DEMO",
+                "amount": 2786.78,
+                "transaction_id": "DEMO-NET-PRE-0",
+                "timestamp": 1773747800
+              },
+              {
+                "source": "AC003",
+                "target": "NETWORK-DEMO",
+                "amount": 5278.7,
+                "transaction_id": "DEMO-MULE-NETWORK",
+                "timestamp": 1773748920
+              }
+            ],
+            "truncated": false
+          }
+        },
+        "signals": [
+          {
+            "code": "RECIPIENT_FAN_IN",
+            "weight": 34,
+            "description": "Five or more distinct other accounts paid this recipient in the prior 24 hours."
+          }
+        ],
+        "references": [
+          "DEMO-NET-PRE-7",
+          "DEMO-NET-PRE-6",
+          "DEMO-NET-PRE-5",
+          "DEMO-NET-PRE-4",
+          "DEMO-NET-PRE-3",
+          "DEMO-NET-PRE-2",
+          "DEMO-NET-PRE-1",
+          "DEMO-NET-PRE-0",
+          "DEMO-MULE-NETWORK"
+        ],
+        "limitations": [
+          "Shared recipients may be legitimate merchants. Fan-in is a review signal, not proof of collusion.",
+          "Graph contains at most 25 edges; aggregate counts use the full window."
+        ]
+      },
+      {
+        "id": "E-verify",
+        "tool": "verify",
+        "summary": "Evidence reference, chronology and selected source consistency checks passed.",
+        "details": {
+          "reference_checks": 11,
+          "invalid_references": [],
+          "invalid_tools": [],
+          "consistency_issues": [],
+          "passed": true
+        },
+        "signals": [],
+        "references": [
+          "DEMO-MULE-NETWORK"
+        ],
+        "limitations": [
+          "Checks source existence, chronology and selected record fields; not external ground truth or all semantic claims."
+        ]
+      }
+    ],
+    "trace": [
+      {
+        "attempt": 1,
+        "step": 1,
+        "agent": "Screening agent",
+        "tool": "model_screen",
+        "planner": "policy",
+        "reason": "Obtain the model's point-in-time screening result.",
+        "eligible_tools": [
+          "model_screen"
+        ],
+        "started_at": "2026-12-27T09:45:08.126767+00:00",
+        "status": "completed",
+        "evidence_id": "E-model_screen",
+        "summary": "Model flagged the transaction for investigation.",
+        "duration_ms": 58.59,
+        "finished_at": "2026-12-27T09:45:08.185385+00:00"
+      },
+      {
+        "attempt": 1,
+        "step": 2,
+        "agent": "Behavior agent",
+        "tool": "behavior_profile",
+        "planner": "policy",
+        "reason": "Compare amount and payee with the account's historical baseline.",
+        "eligible_tools": [
+          "behavior_profile"
+        ],
+        "started_at": "2026-12-27T09:45:08.185416+00:00",
+        "status": "completed",
+        "evidence_id": "E-behavior_profile",
+        "summary": "Amount is 2.40x the account baseline; recipient not observed in 30-day history.",
+        "duration_ms": 0.04,
+        "finished_at": "2026-12-27T09:45:08.185463+00:00"
+      },
+      {
+        "attempt": 1,
+        "step": 3,
+        "agent": "Network agent",
+        "tool": "recipient_network",
+        "planner": "policy",
+        "reason": "Investigate recipient novelty, shared recipients or correlated activity.",
+        "eligible_tools": [
+          "recipient_network"
+        ],
+        "started_at": "2026-12-27T09:45:08.185472+00:00",
+        "status": "completed",
+        "evidence_id": "E-recipient_network",
+        "summary": "Recipient received payments from 8 distinct other accounts in the prior 24 hours.",
+        "duration_ms": 0.03,
+        "finished_at": "2026-12-27T09:45:08.185501+00:00"
+      },
+      {
+        "attempt": 1,
+        "step": 4,
+        "agent": "Verification agent",
+        "tool": "verify",
+        "planner": "policy",
+        "reason": "Validate the evidence references and event chronology before reporting.",
+        "eligible_tools": [
+          "verify"
+        ],
+        "started_at": "2026-12-27T09:45:08.185509+00:00",
+        "status": "completed",
+        "evidence_id": "E-verify",
+        "summary": "Evidence reference, chronology and selected source consistency checks passed.",
+        "duration_ms": 2.7,
+        "finished_at": "2026-12-27T09:45:08.188218+00:00"
+      }
+    ],
+    "failed_tools": {},
+    "memory": {
+      "cases": [],
+      "requested_tools": [],
+      "unavailable": false
+    },
+    "recoveries": [],
+    "recovery_attempts": 0,
+    "feedback": null,
+    "pending_tools": [],
+    "verified": true,
+    "planner_requested": "policy",
+    "planner_used": [
+      "policy"
+    ],
+    "limitations": [
+      "Fictional dataset and synthetic-only model evaluation; not suitable for real financial decisions.",
+      "Risk points are heuristic weights; model probability is calibrated on fictional data only.",
+      "No account freezing, payment blocking, money movement or customer-facing enforcement is performed.",
+      "A suspicious pattern does not establish fraud; final determinations require authorized human review."
+    ],
+    "elapsed_ms": 63.8,
+    "review": {
+      "review_status": "pending",
+      "review_note": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "id": "INV-a21b0e97d5bc4126aed3",
+    "transaction_id": "DEMO-VELOCITY",
+    "created_at": "2026-12-27T09:45:08.263465+00:00",
+    "dataset": "synthetic_demo",
+    "status": "completed",
+    "risk_level": "high",
+    "risk_points": 32,
+    "recommendation": "prioritize_human_review",
+    "human_review_required": true,
+    "model_score": 0.94432659,
+    "model_probability": 0.94432659,
+    "calibration_scope": "synthetic benchmark only",
+    "agent_roles": [
+      "Behavior agent",
+      "Network agent",
+      "Screening agent",
+      "Verification agent"
+    ],
+    "model_threshold": 0.28768535,
+    "model_flagged": true,
+    "signals": [
+      {
+        "code": "TRANSACTION_BURST",
+        "weight": 32,
+        "description": "Unusually concentrated transaction activity within one hour.",
+        "evidence_id": "E-velocity"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E-model_screen",
+        "tool": "model_screen",
+        "summary": "Model flagged the transaction for investigation.",
+        "details": {
+          "model_score": 0.94432659,
+          "screen_threshold": 0.28768535,
+          "flagged": true,
+          "model_version": "finguard-rf-calibrated-2.0",
+          "calibration_scope": "synthetic benchmark only",
+          "recipient_is_account": false,
+          "observed_features": {
+            "log_amount": 9.611335504612896,
+            "amount_ratio": 2.199999410665771,
+            "city_mismatch": 0,
+            "new_device": 0,
+            "new_recipient_30d": 0,
+            "count_1h": 5,
+            "sum_ratio_1h": 5.999997053328855,
+            "count_24h": 6,
+            "unique_senders_24h": 1,
+            "log_recipient_volume_24h": 10.614594977973063,
+            "night": 0,
+            "history_count_30d": 69
+          }
+        },
+        "signals": [],
+        "references": [
+          "DEMO-VELOCITY"
+        ],
+        "limitations": [
+          "Calibrated on fictional data only; not a real-world fraud probability.",
+          "A model flag is a screening signal, not proof of fraud."
+        ]
+      },
+      {
+        "id": "E-behavior_profile",
+        "tool": "behavior_profile",
+        "summary": "Amount is 2.20x the account baseline; recipient observed previously.",
+        "details": {
+          "account_id": "AC004",
+          "amount": 14932.1,
+          "baseline_amount": 6787.32,
+          "amount_ratio": 2.2,
+          "history_count_30d": 69,
+          "previous_payments_to_recipient": 11
+        },
+        "signals": [],
+        "references": [
+          "DEMO-VELOCITY",
+          "DEMO-BURST-PRE-1",
+          "DEMO-BURST-PRE-2",
+          "DEMO-BURST-PRE-3",
+          "DEMO-BURST-PRE-4"
+        ],
+        "limitations": [
+          "The account baseline is synthetic onboarding information."
+        ]
+      },
+      {
+        "id": "E-velocity",
+        "tool": "velocity",
+        "summary": "5 earlier transactions in one hour; 6 in 24 hours.",
+        "details": {
+          "prior_1h_count": 5,
+          "prior_24h_count": 6,
+          "prior_1h_amount": 40723.9,
+          "including_current_1h_amount": 55656.0,
+          "window_end": 1773748980
+        },
+        "signals": [
+          {
+            "code": "TRANSACTION_BURST",
+            "weight": 32,
+            "description": "Unusually concentrated transaction activity within one hour."
+          }
+        ],
+        "references": [
+          "DEMO-VELOCITY",
+          "DEMO-BURST-PRE-0",
+          "DEMO-BURST-PRE-1",
+          "DEMO-BURST-PRE-2",
+          "DEMO-BURST-PRE-3",
+          "DEMO-BURST-PRE-4"
+        ],
+        "limitations": [
+          "Counts are point-in-time and exclude the investigated transaction unless explicitly indicated."
+        ]
+      },
+      {
+        "id": "E-recipient_network",
+        "tool": "recipient_network",
+        "summary": "Recipient received payments from 0 distinct other accounts in the prior 24 hours.",
+        "details": {
+          "recipient_id": "MER-AC004-01",
+          "prior_distinct_other_accounts": 0,
+          "prior_transaction_count": 5,
+          "prior_total_amount": 40723.9,
+          "graph": {
+            "edges": [
+              {
+                "source": "AC004",
+                "target": "MER-AC004-01",
+                "amount": 8144.78,
+                "transaction_id": "DEMO-BURST-PRE-0",
+                "timestamp": 1773748500
+              },
+              {
+                "source": "AC004",
+                "target": "MER-AC004-01",
+                "amount": 8144.78,
+                "transaction_id": "DEMO-BURST-PRE-1",
+                "timestamp": 1773748525
+              },
+              {
+                "source": "AC004",
+                "target": "MER-AC004-01",
+                "amount": 8144.78,
+                "transaction_id": "DEMO-BURST-PRE-2",
+                "timestamp": 1773748550
+              },
+              {
+                "source": "AC004",
+                "target": "MER-AC004-01",
+                "amount": 8144.78,
+                "transaction_id": "DEMO-BURST-PRE-3",
+                "timestamp": 1773748575
+              },
+              {
+                "source": "AC004",
+                "target": "MER-AC004-01",
+                "amount": 8144.78,
+                "transaction_id": "DEMO-BURST-PRE-4",
+                "timestamp": 1773748600
+              },
+              {
+                "source": "AC004",
+                "target": "MER-AC004-01",
+                "amount": 14932.1,
+                "transaction_id": "DEMO-VELOCITY",
+                "timestamp": 1773748980
+              }
+            ],
+            "truncated": false
+          }
+        },
+        "signals": [],
+        "references": [
+          "DEMO-BURST-PRE-0",
+          "DEMO-BURST-PRE-1",
+          "DEMO-BURST-PRE-2",
+          "DEMO-BURST-PRE-3",
+          "DEMO-BURST-PRE-4",
+          "DEMO-VELOCITY"
+        ],
+        "limitations": [
+          "Shared recipients may be legitimate merchants. Fan-in is a review signal, not proof of collusion.",
+          "Graph contains at most 25 edges; aggregate counts use the full window."
+        ]
+      },
+      {
+        "id": "E-verify",
+        "tool": "verify",
+        "summary": "Evidence reference, chronology and selected source consistency checks passed.",
+        "details": {
+          "reference_checks": 18,
+          "invalid_references": [],
+          "invalid_tools": [],
+          "consistency_issues": [],
+          "passed": true
+        },
+        "signals": [],
+        "references": [
+          "DEMO-VELOCITY"
+        ],
+        "limitations": [
+          "Checks source existence, chronology and selected record fields; not external ground truth or all semantic claims."
+        ]
+      }
+    ],
+    "trace": [
+      {
+        "attempt": 1,
+        "step": 1,
+        "agent": "Screening agent",
+        "tool": "model_screen",
+        "planner": "policy",
+        "reason": "Obtain the model's point-in-time screening result.",
+        "eligible_tools": [
+          "model_screen"
+        ],
+        "started_at": "2026-12-27T09:45:08.189088+00:00",
+        "status": "completed",
+        "evidence_id": "E-model_screen",
+        "summary": "Model flagged the transaction for investigation.",
+        "duration_ms": 67.74,
+        "finished_at": "2026-12-27T09:45:08.256849+00:00"
+      },
+      {
+        "attempt": 1,
+        "step": 2,
+        "agent": "Behavior agent",
+        "tool": "behavior_profile",
+        "planner": "policy",
+        "reason": "Compare amount and payee with the account's historical baseline.",
+        "eligible_tools": [
+          "behavior_profile"
+        ],
+        "started_at": "2026-12-27T09:45:08.256881+00:00",
+        "status": "completed",
+        "evidence_id": "E-behavior_profile",
+        "summary": "Amount is 2.20x the account baseline; recipient observed previously.",
+        "duration_ms": 0.08,
+        "finished_at": "2026-12-27T09:45:08.256966+00:00"
+      },
+      {
+        "attempt": 1,
+        "step": 3,
+        "agent": "Behavior agent",
+        "tool": "velocity",
+        "planner": "policy",
+        "reason": "Check for concentrated activity or corroborate an uncertain screening result.",
+        "eligible_tools": [
+          "velocity"
+        ],
+        "started_at": "2026-12-27T09:45:08.256976+00:00",
+        "status": "completed",
+        "evidence_id": "E-velocity",
+        "summary": "5 earlier transactions in one hour; 6 in 24 hours.",
+        "duration_ms": 0.04,
+        "finished_at": "2026-12-27T09:45:08.257018+00:00"
+      },
+      {
+        "attempt": 1,
+        "step": 4,
+        "agent": "Network agent",
+        "tool": "recipient_network",
+        "planner": "policy",
+        "reason": "Investigate recipient novelty, shared recipients or correlated activity.",
+        "eligible_tools": [
+          "recipient_network"
+        ],
+        "started_at": "2026-12-27T09:45:08.257027+00:00",
+        "status": "completed",
+        "evidence_id": "E-recipient_network",
+        "summary": "Recipient received payments from 0 distinct other accounts in the prior 24 hours.",
+        "duration_ms": 0.02,
+        "finished_at": "2026-12-27T09:45:08.257048+00:00"
+      },
+      {
+        "attempt": 1,
+        "step": 5,
+        "agent": "Verification agent",
+        "tool": "verify",
+        "planner": "policy",
+        "reason": "Validate the evidence references and event chronology before reporting.",
+        "eligible_tools": [
+          "verify"
+        ],
+        "started_at": "2026-12-27T09:45:08.257056+00:00",
+        "status": "completed",
+        "evidence_id": "E-verify",
+        "summary": "Evidence reference, chronology and selected source consistency checks passed.",
+        "duration_ms": 6.32,
+        "finished_at": "2026-12-27T09:45:08.263397+00:00"
+      }
+    ],
+    "failed_tools": {},
+    "memory": {
+      "cases": [],
+      "requested_tools": [],
+      "unavailable": false
+    },
+    "recoveries": [],
+    "recovery_attempts": 0,
+    "feedback": null,
+    "pending_tools": [],
+    "verified": true,
+    "planner_requested": "policy",
+    "planner_used": [
+      "policy"
+    ],
+    "limitations": [
+      "Fictional dataset and synthetic-only model evaluation; not suitable for real financial decisions.",
+      "Risk points are heuristic weights; model probability is calibrated on fictional data only.",
+      "No account freezing, payment blocking, money movement or customer-facing enforcement is performed.",
+      "A suspicious pattern does not establish fraud; final determinations require authorized human review."
+    ],
+    "elapsed_ms": 74.88,
+    "review": {
+      "review_status": "pending",
+      "review_note": null,
+      "reviewed_at": null
+    }
+  },
+  {
+    "id": "INV-c9f85f12c6c14a6aa9e1",
+    "transaction_id": "DEMO-AMBIGUOUS",
+    "created_at": "2026-12-27T09:45:08.334857+00:00",
+    "dataset": "synthetic_demo",
+    "status": "completed",
+    "risk_level": "medium",
+    "risk_points": 20,
+    "recommendation": "human_review",
+    "human_review_required": true,
+    "model_score": 0.04588356,
+    "model_probability": 0.04588356,
+    "calibration_scope": "synthetic benchmark only",
+    "agent_roles": [
+      "Behavior agent",
+      "Screening agent",
+      "Verification agent"
+    ],
+    "model_threshold": 0.28768535,
+    "model_flagged": false,
+    "signals": [
+      {
+        "code": "AMOUNT_DEVIATION",
+        "weight": 20,
+        "description": "Amount at least 3x the fictional account baseline.",
+        "evidence_id": "E-behavior_profile"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E-model_screen",
+        "tool": "model_screen",
+        "summary": "Model did not cross its screening threshold.",
+        "details": {
+          "model_score": 0.04588356,
+          "screen_threshold": 0.28768535,
+          "flagged": false,
+          "model_version": "finguard-rf-calibrated-2.0",
+          "calibration_scope": "synthetic benchmark only",
+          "recipient_is_account": false,
+          "observed_features": {
+            "log_amount": 7.912470721951916,
+            "amount_ratio": 4.200006153562144,
+            "city_mismatch": 0,
+            "new_device": 0,
+            "new_recipient_30d": 0,
+            "count_1h": 0,
+            "sum_ratio_1h": 0.0,
+            "count_24h": 2,
+            "unique_senders_24h": 1,
+            "log_recipient_volume_24h": 6.502400164824416,
+            "night": 0,
+            "history_count_30d": 64
+          }
+        },
+        "signals": [],
+        "references": [
+          "DEMO-AMBIGUOUS"
+        ],
+        "limitations": [
+          "Calibrated on fictional data only; not a real-world fraud probability.",
+          "A model flag is a screening signal, not proof of fraud."
+        ]
+      },
+      {
+        "id": "E-behavior_profile",
+        "tool": "behavior_profile",
+        "summary": "Amount is 4.20x the account baseline; recipient observed previously.",
+        "details": {
+          "account_id": "AC005",
+          "amount": 2730.13,
+          "baseline_amount": 650.03,
+          "amount_ratio": 4.2,
+          "history_count_30d": 64,
+          "previous_payments_to_recipient": 6
+        },
+        "signals": [
+          {
+            "code": "AMOUNT_DEVIATION",
+            "weight": 20,
+            "description": "Amount at least 3x the fictional account baseline."
+          }
+        ],
+        "references": [
+          "DEMO-AMBIGUOUS",
+          "T0013082",
+          "T0014535",
+          "T0014748",
+          "T0015363"
+        ],
+        "limitations": [
+          "The account baseline is synthetic onboarding information."
+        ]
+      },
+      {
+        "id": "E-velocity",
+        "tool": "velocity",
+        "summary": "0 earlier transactions in one hour; 2 in 24 hours.",
+        "details": {
+          "prior_1h_count": 0,
+          "prior_24h_count": 2,
+          "prior_1h_amount": 0,
+          "including_current_1h_amount": 2730.13,
+          "window_end": 1773749040
+        },
+        "signals": [],
+        "references": [
+          "DEMO-AMBIGUOUS"
+        ],
+        "limitations": [
+          "Counts are point-in-time and exclude the investigated transaction unless explicitly indicated."
+        ]
+      },
+      {
+        "id": "E-verify",
+        "tool": "verify",
+        "summary": "Evidence reference, chronology and selected source consistency checks passed.",
+        "details": {
+          "reference_checks": 7,
+          "invalid_references": [],
+          "invalid_tools": [],
+          "consistency_issues": [],
+          "passed": true
+        },
+        "signals": [],
+        "references": [
+          "DEMO-AMBIGUOUS"
+        ],
+        "limitations": [
+          "Checks source existence, chronology and selected record fields; not external ground truth or all semantic claims."
+        ]
+      }
+    ],
+    "trace": [
+      {
+        "attempt": 1,
+        "step": 1,
+        "agent": "Screening agent",
+        "tool": "model_screen",
+        "planner": "policy",
+        "reason": "Obtain the model's point-in-time screening result.",
+        "eligible_tools": [
+          "model_screen"
+        ],
+        "started_at": "2026-12-27T09:45:08.264324+00:00",
+        "status": "completed",
+        "evidence_id": "E-model_screen",
+        "summary": "Model did not cross its screening threshold.",
+        "duration_ms": 68.7,
+        "finished_at": "2026-12-27T09:45:08.333046+00:00"
+      },
+      {
+        "attempt": 1,
+        "step": 2,
+        "agent": "Behavior agent",
+        "tool": "behavior_profile",
+        "planner": "policy",
+        "reason": "Compare amount and payee with the account's historical baseline.",
+        "eligible_tools": [
+          "behavior_profile"
+        ],
+        "started_at": "2026-12-27T09:45:08.333083+00:00",
+        "status": "completed",
+        "evidence_id": "E-behavior_profile",
+        "summary": "Amount is 4.20x the account baseline; recipient observed previously.",
+        "duration_ms": 0.05,
+        "finished_at": "2026-12-27T09:45:08.333137+00:00"
+      },
+      {
+        "attempt": 1,
+        "step": 3,
+        "agent": "Behavior agent",
+        "tool": "velocity",
+        "planner": "policy",
+        "reason": "Check for concentrated activity or corroborate an uncertain screening result.",
+        "eligible_tools": [
+          "velocity"
+        ],
+        "started_at": "2026-12-27T09:45:08.333146+00:00",
+        "status": "completed",
+        "evidence_id": "E-velocity",
+        "summary": "0 earlier transactions in one hour; 2 in 24 hours.",
+        "duration_ms": 0.04,
+        "finished_at": "2026-12-27T09:45:08.333185+00:00"
+      },
+      {
+        "attempt": 1,
+        "step": 4,
+        "agent": "Verification agent",
+        "tool": "verify",
+        "planner": "policy",
+        "reason": "Validate the evidence references and event chronology before reporting.",
+        "eligible_tools": [
+          "verify"
+        ],
+        "started_at": "2026-12-27T09:45:08.333193+00:00",
+        "status": "completed",
+        "evidence_id": "E-verify",
+        "summary": "Evidence reference, chronology and selected source consistency checks passed.",
+        "duration_ms": 1.59,
+        "finished_at": "2026-12-27T09:45:08.334798+00:00"
+      }
+    ],
+    "failed_tools": {},
+    "memory": {
+      "cases": [],
+      "requested_tools": [],
+      "unavailable": false
+    },
+    "recoveries": [],
+    "recovery_attempts": 0,
+    "feedback": null,
+    "pending_tools": [],
+    "verified": true,
+    "planner_requested": "policy",
+    "planner_used": [
+      "policy"
+    ],
+    "limitations": [
+      "Fictional dataset and synthetic-only model evaluation; not suitable for real financial decisions.",
+      "Risk points are heuristic weights; model probability is calibrated on fictional data only.",
+      "No account freezing, payment blocking, money movement or customer-facing enforcement is performed.",
+      "A suspicious pattern does not establish fraud; final determinations require authorized human review."
+    ],
+    "elapsed_ms": 71.06,
+    "review": {
+      "review_status": "pending",
+      "review_note": null,
+      "reviewed_at": null
+    }
+  }
+]

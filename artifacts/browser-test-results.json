@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "browser": "Chromium",
+  "desktop": "1440x900",
+  "mobile": "390x844",
+  "checks": [
+    "initial real dashboard counts",
+    "start streaming investigation",
+    "completed tool trace and event count",
+    "interactive graph node selection",
+    "payment table and evidence expansion",
+    "review persistence",
+    "search and investigate transaction",
+    "risk count updates",
+    "saved investigation playback",
+    "create fictional transaction",
+    "mobile navigation and live run",
+    "mobile viewport overflow",
+    "cycle simulator and persisted evidence",
+    "PDF download",
+    "keyboard graph entity selection",
+    "multi-hop path UI",
+    "exact SHAP visualization",
+    "grounded assistant case explanation and citations",
+    "daily summary and priority assistant queries",
+    "persistent notifications and mark read",
+    "feedback submission and memory-driven follow-up",
+    "mobile assistant and viewport"
+  ],
+  "page_errors": [],
+  "console_errors": [],
+  "console_warnings": []
+}

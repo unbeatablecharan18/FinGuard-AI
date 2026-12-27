@@ -1,0 +1,39 @@
+services:
+  app:
+    build: .
+    environment:
+      FINGUARD_MODE: public
+      FINGUARD_PUBLIC_ORIGIN: https://${FINGUARD_DOMAIN:?set domain}
+      FINGUARD_SESSION_SECRET: ${FINGUARD_SESSION_SECRET:?set random secret}
+      FINGUARD_ANALYST_PASSWORD: ${FINGUARD_ANALYST_PASSWORD:?set analyst password}
+      FINGUARD_VIEWER_PASSWORD: ${FINGUARD_VIEWER_PASSWORD:?set viewer password}
+    volumes:
+      - finguard-data:/data
+    networks:
+      private:
+        ipv4_address: 172.29.93.3
+    restart: unless-stopped
+  proxy:
+    image: caddy:2
+    environment:
+      FINGUARD_DOMAIN: ${FINGUARD_DOMAIN:?set domain}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      private:
+        ipv4_address: 172.29.93.2
+    restart: unless-stopped
+volumes:
+  finguard-data:
+  caddy-data:
+  caddy-config:
+networks:
+  private:
+    ipam:
+      config:
+        - subnet: 172.29.93.0/24

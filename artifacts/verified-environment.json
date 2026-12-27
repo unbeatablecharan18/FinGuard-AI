@@ -1,0 +1,23 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "node": "v24.24.0",
+  "packages": {
+    "fastapi": "0.141.1",
+    "starlette": "1.6.0",
+    "uvicorn": "0.52.1",
+    "pydantic": "2.13.4",
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3",
+    "httpx": "0.28.1",
+    "scipy": "1.17.0",
+    "reportlab": "4.4.10",
+    "playwright": "1.62.0"
+  },
+  "browser": "Chromium (local headless binary supplied via CHROMIUM_PATH)",
+  "windows_execution": "not performed in this environment",
+  "public_deployment": "not performed",
+  "live_llm_provider": "not verified; localhost HTTP stub and mocked protocol verified",
+  "version": "0.4.0"
+}

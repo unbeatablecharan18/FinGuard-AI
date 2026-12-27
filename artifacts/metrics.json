@@ -1,0 +1,76 @@
+{
+  "dataset": "wholly synthetic, chronological holdout; not real-world performance",
+  "seed": 26122026,
+  "model_version": "finguard-rf-calibrated-2.0",
+  "threshold": 0.28768535237935255,
+  "threshold_selection": "max validation F1 under an 8% validation alert budget",
+  "calibration_method": "held-out sigmoid (logistic regression on raw forest scores)",
+  "calibration_scope": "synthetic benchmark only",
+  "validation_alert_budget": 0.08,
+  "validation_alert_rate": 0.07717041800643087,
+  "validation_precision": 0.8166666666666667,
+  "validation_recall": 0.7101449275362319,
+  "train_count": 10110,
+  "calibration_count": 1555,
+  "validation_count": 1555,
+  "test_count": 2334,
+  "test_positive_count": 136,
+  "precision": 0.6352201257861635,
+  "recall": 0.7426470588235294,
+  "f1": 0.6847457627118644,
+  "roc_auc": 0.9739335224535675,
+  "average_precision": 0.8176924243277731,
+  "brier_score": 0.02166951213598966,
+  "log_loss": 0.0816197966386544,
+  "alert_rate": 0.06812339331619537,
+  "alerts": 159,
+  "confusion_matrix": [
+    [
+      2140,
+      58
+    ],
+    [
+      35,
+      101
+    ]
+  ],
+  "raw_test_brier_score": 0.037276013670258436,
+  "cv_folds": [
+    {
+      "train_count": 4044,
+      "validation_count": 2022,
+      "roc_auc": 0.952386648627244,
+      "average_precision": 0.7679449040743388
+    },
+    {
+      "train_count": 6066,
+      "validation_count": 2022,
+      "roc_auc": 0.9616700767171784,
+      "average_precision": 0.8117284327122618
+    },
+    {
+      "train_count": 8088,
+      "validation_count": 2022,
+      "roc_auc": 0.9562397229951934,
+      "average_precision": 0.7896330009170595
+    }
+  ],
+  "cv_mean_roc_auc": 0.956765482779872,
+  "cv_mean_average_precision": 0.7897687792345534,
+  "external_validation": "not performed; authorized compatible non-synthetic features and outcome labels required",
+  "feature_names": [
+    "log_amount",
+    "amount_ratio",
+    "city_mismatch",
+    "new_device",
+    "new_recipient_30d",
+    "count_1h",
+    "sum_ratio_1h",
+    "count_24h",
+    "unique_senders_24h",
+    "log_recipient_volume_24h",
+    "night",
+    "history_count_30d"
+  ],
+  "score_warning": "Calibrated on fictional data only; not a real-world fraud probability."
+}

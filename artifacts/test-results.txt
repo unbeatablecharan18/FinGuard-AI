@@ -1,0 +1,78 @@
+test_cors_restricts_untrusted_origin (test_api.APITests.test_cors_restricts_untrusted_origin) ... ok
+test_demo_end_to_end (test_api.APITests.test_demo_end_to_end) ... {"event": "investigation_saved", "id": "INV-d18cfb2eb7354f309e38", "duration_ms": 89.25, "tools": 3, "failed_tools": 0, "failed_attempts": 0, "recovery_attempts": 0}
+{"event": "investigation_saved", "id": "INV-4c4c2a78f93f46a98603", "duration_ms": 80.59, "tools": 5, "failed_tools": 0, "failed_attempts": 0, "recovery_attempts": 0}
+{"event": "investigation_saved", "id": "INV-901d0b002e4543cc8c80", "duration_ms": 90.79, "tools": 4, "failed_tools": 0, "failed_attempts": 0, "recovery_attempts": 0}
+{"event": "investigation_saved", "id": "INV-4ee8e1b57ba84e37b37d", "duration_ms": 85.69, "tools": 5, "failed_tools": 0, "failed_attempts": 0, "recovery_attempts": 0}
+{"event": "investigation_saved", "id": "INV-e34127b4699042e1b1bd", "duration_ms": 90.22, "tools": 4, "failed_tools": 0, "failed_attempts": 0, "recovery_attempts": 0}
+ok
+test_health_meta_docs (test_api.APITests.test_health_meta_docs) ... ok
+test_new_transaction_and_investigation (test_api.APITests.test_new_transaction_and_investigation) ... {"event": "investigation_saved", "id": "INV-16909b3b78c240ab8e49", "duration_ms": 63.71, "tools": 4, "failed_tools": 0, "failed_attempts": 0, "recovery_attempts": 0}
+ok
+test_reject_invalid_input (test_api.APITests.test_reject_invalid_input) ... ok
+test_review_route (test_api.APITests.test_review_route) ... {"event": "investigation_saved", "id": "INV-b64c2b4e72e14337906b", "duration_ms": 56.25, "tools": 3, "failed_tools": 0, "failed_attempts": 0, "recovery_attempts": 0}
+ok
+test_search_and_dashboard_aggregation (test_api.APITests.test_search_and_dashboard_aggregation) ... ok
+test_stream_events_persist_exact_result (test_api.APITests.test_stream_events_persist_exact_result) ... {"event": "investigation_saved", "id": "INV-70b739c0a7ed460caafa", "duration_ms": 122.16, "tools": 4, "failed_tools": 0, "failed_attempts": 0, "recovery_attempts": 0}
+ok
+test_stream_invalid_transaction (test_api.APITests.test_stream_invalid_transaction) ... ok
+test_transaction_pagination_and_redaction (test_api.APITests.test_transaction_pagination_and_redaction) ... ok
+test_agent_event_callback_records_actual_tools (test_core.CoreTests.test_agent_event_callback_records_actual_tools) ... ok
+test_ambiguous_case (test_core.CoreTests.test_ambiguous_case) ... ok
+test_benchmark_holdout (test_core.CoreTests.test_benchmark_holdout) ... ok
+test_budget_exhaustion_is_inconclusive (test_core.CoreTests.test_budget_exhaustion_is_inconclusive) ... ok
+test_dataset_and_curated_cases (test_core.CoreTests.test_dataset_and_curated_cases) ... ok
+test_feature_training_inference_parity (test_core.CoreTests.test_feature_training_inference_parity) ... ok
+test_history_is_point_in_time (test_core.CoreTests.test_history_is_point_in_time) ... ok
+test_invalid_evidence_reference (test_core.CoreTests.test_invalid_evidence_reference) ... ok
+test_investigation_has_no_financial_side_effect (test_core.CoreTests.test_investigation_has_no_financial_side_effect) ... ok
+test_llm_choice_is_validated (test_core.CoreTests.test_llm_choice_is_validated) ... ok
+test_llm_rejects_ineligible_tool (test_core.CoreTests.test_llm_rejects_ineligible_tool) ... ok
+test_llm_timeout_fallback (test_core.CoreTests.test_llm_timeout_fallback) ... ok
+test_network_case (test_core.CoreTests.test_network_case) ... ok
+test_persist_result_and_reviews (test_core.CoreTests.test_persist_result_and_reviews) ... ok
+test_plan_bounded_and_no_duplicate_tools (test_core.CoreTests.test_plan_bounded_and_no_duplicate_tools) ... ok
+test_public_data_hides_labels (test_core.CoreTests.test_public_data_hides_labels) ... ok
+test_routine_case_with_short_plan (test_core.CoreTests.test_routine_case_with_short_plan) ... ok
+test_takeover_case (test_core.CoreTests.test_takeover_case) ... ok
+test_tool_failure_returns_inconclusive_and_adapts (test_core.CoreTests.test_tool_failure_returns_inconclusive_and_adapts) ... ok
+test_velocity_case (test_core.CoreTests.test_velocity_case) ... ok
+test_assistant_offline_grounding_all_intents (test_phase4.Phase4Tests.test_assistant_offline_grounding_all_intents) ... ok
+test_bounded_transient_failure_recovers (test_phase4.Phase4Tests.test_bounded_transient_failure_recovers) ... ok
+test_feedback_memory_and_current_evidence (test_phase4.Phase4Tests.test_feedback_memory_and_current_evidence) ... ok
+test_future_transaction_and_future_feedback_excluded (test_phase4.Phase4Tests.test_future_transaction_and_future_feedback_excluded) ... ok
+test_invalid_reference_refresh_and_reverify (test_phase4.Phase4Tests.test_invalid_reference_refresh_and_reverify) ... ok
+test_llm_intent_integration_and_invalid_fallback (test_phase4.Phase4Tests.test_llm_intent_integration_and_invalid_fallback) ... ok
+test_llm_real_http_protocol_with_test_server (test_phase4.Phase4Tests.test_llm_real_http_protocol_with_test_server) ... ok
+test_llm_transport_timeout_and_oversize (test_phase4.Phase4Tests.test_llm_transport_timeout_and_oversize) ... ok
+test_network_path_chronology_and_references (test_phase4.Phase4Tests.test_network_path_chronology_and_references) ... ok
+test_notifications_feedback_and_explanation_routes (test_phase4.Phase4Tests.test_notifications_feedback_and_explanation_routes) ... {"event": "investigation_saved", "id": "INV-2375c16e4fa448f9a3da", "duration_ms": 41.84, "tools": 4, "failed_tools": 0, "failed_attempts": 0, "recovery_attempts": 0}
+ok
+test_permanent_transient_failure_stays_inconclusive (test_phase4.Phase4Tests.test_permanent_transient_failure_stays_inconclusive) ... ok
+test_public_viewer_cannot_mutate (test_phase4.Phase4Tests.test_public_viewer_cannot_mutate) ... ok
+test_recovery_respects_step_budget (test_phase4.Phase4Tests.test_recovery_respects_step_budget) ... ok
+test_shap_additivity_and_unchanged_reference (test_phase4.Phase4Tests.test_shap_additivity_and_unchanged_reference) ... ok
+test_source_mismatch_recovers (test_phase4.Phase4Tests.test_source_mismatch_recovers) ... ok
+test_internal_probe_does_not_grant_app_access (test_release.FinalReleaseTests.test_internal_probe_does_not_grant_app_access) ... ok
+test_render_origin_from_platform_not_request (test_release.FinalReleaseTests.test_render_origin_from_platform_not_request) ... ok
+test_seed_missing_fails_before_copy (test_release.FinalReleaseTests.test_seed_missing_fails_before_copy) ... ok
+test_seed_only_once_preserves_history (test_release.FinalReleaseTests.test_seed_only_once_preserves_history) ... ok
+test_bad_public_config_fails_closed (test_upgrade.UpgradeTests.test_bad_public_config_fails_closed) ... ok
+test_calibration_and_workload (test_upgrade.UpgradeTests.test_calibration_and_workload) ... ok
+test_cooperative_cancel_no_result (test_upgrade.UpgradeTests.test_cooperative_cancel_no_result) ... ok
+test_external_evaluator_synthetic_fixture_only (test_upgrade.UpgradeTests.test_external_evaluator_synthetic_fixture_only) ... ok
+test_public_permissions_and_origin (test_upgrade.UpgradeTests.test_public_permissions_and_origin) ... {"event": "investigation_saved", "id": "INV-63e9caaa49b94090bc0c", "duration_ms": 434.61, "tools": 3, "failed_tools": 0, "failed_attempts": 0, "recovery_attempts": 0}
+ok
+test_simulator_pdf_observability (test_upgrade.UpgradeTests.test_simulator_pdf_observability) ... {"event": "investigation_saved", "id": "INV-d1d3534b042a4c54adaf", "duration_ms": 104.74, "tools": 4, "failed_tools": 0, "failed_attempts": 0, "recovery_attempts": 0}
+{"event": "investigation_saved", "id": "INV-4d5dad99b1a24ed68f03", "duration_ms": 78.15, "tools": 5, "failed_tools": 0, "failed_attempts": 0, "recovery_attempts": 0}
+{"event": "investigation_saved", "id": "INV-782e676b4b804e47bf95", "duration_ms": 123.8, "tools": 5, "failed_tools": 0, "failed_attempts": 0, "recovery_attempts": 0}
+{"event": "investigation_saved", "id": "INV-7a182cdf163b4585801d", "duration_ms": 87.26, "tools": 4, "failed_tools": 0, "failed_attempts": 0, "recovery_attempts": 0}
+{"event": "investigation_saved", "id": "INV-10e10d1acd0243369bc1", "duration_ms": 104.28, "tools": 5, "failed_tools": 0, "failed_attempts": 0, "recovery_attempts": 0}
+ok
+test_specialist_boundary (test_upgrade.UpgradeTests.test_specialist_boundary) ... ok
+test_stream_cancel_endpoint (test_upgrade.UpgradeTests.test_stream_cancel_endpoint) ... {"event": "investigation_cancelled", "run_id": "a3f2a23529e24b84b1ce9cfef339f3b0"}
+ok
+
+----------------------------------------------------------------------
+Ran 57 tests in 48.329s
+
+OK
